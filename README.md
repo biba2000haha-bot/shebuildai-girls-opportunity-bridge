@@ -8,7 +8,7 @@ This is a She Builds AI Fellowship capstone project.
 
 **[Try the live prototype](https://claude.ai/artifact/TCarXakwM6VQFVC6SxkLf5)**
 
-![Learn, a lesson card and Matches on a phone](docs/images/screens-phone.png)
+![Learn, a lesson card and Scholarships on a phone](docs/images/screens-phone.png)
 
 ## The problem
 
@@ -31,7 +31,7 @@ The first pilot is planned for 20 SS3 girls at GGSS Maimuna Gwarzo, Kaduna, star
 | Learn | 21 short lessons with pictures, quizzes and small tasks |
 | Listen | Recorded Hausa voice for every lesson card |
 | Practice CBT | A timed 10-question computer test (practice only, not JAMB software) |
-| Matches | Scores opportunities against a girl's details and shows her gaps |
+| Scholarships | Scores scholarships and trainings against a girl's details and shows her gaps |
 | Ask Kaira | An AI study buddy that stays on learning topics |
 | Big Sister pages | Add girls, take attendance, see who needs a check-in |
 
@@ -48,7 +48,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-Lessons, quizzes, practice CBT, Matches and the Big Sister pages work this way, with made-up sample names. Ask Kaira needs the [live prototype](https://claude.ai/artifact/TCarXakwM6VQFVC6SxkLf5), because the AI runs through Claude there.
+Lessons, quizzes, practice CBT, Scholarships and the Big Sister pages work this way, with made-up sample names. Ask Kaira needs the [live prototype](https://claude.ai/artifact/TCarXakwM6VQFVC6SxkLf5), because the AI runs through Claude there.
 
 ## What is in this repository
 
