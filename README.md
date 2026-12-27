@@ -71,8 +71,9 @@ docs/
 
 | Name | Role |
 |---|---|
-| _Add name_ | Founder and product lead |
-| _Add name_ | _Add role_ |
+| Habibat Abdulkareem | Project Team Lead |
+| Precious Nuhu | Project Team Member |
+| Alamin Musa Magaga | She Builds AI facilitator |
 
 ## Privacy
 
