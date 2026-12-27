@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G-O-B</title>
+<meta name="claude:search" content="G-O-B (Girls Opportunity Bridge) is a phone-friendly learning platform for girls, with an AI study buddy called Kaira, that opens with the problem it solves, its solution and who it serves, with short bilingual Hausa and English lessons on digital basics, everyday AI and career planning (JAMB subjects, computer and CBT exam practice, scholarships, email, CV, applications, interviews and advanced ICT next steps), pictures and labelled example screens beside each explanation, quizzes, daily tasks, progress and an AI study buddy chat. A mentor side lets a circle leader register learners, take attendance and see who needs a check-in. It looks like a simple mobile learning app with a teal header and bottom tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfa,#0a2326);--card:light-dark(#ffffff,#103236);--ink:light-dark(#12282b,#eef7f6);--mute:light-dark(#5a6e70,#a5bdbe);
+--teal:#0b555b;--teal2:light-dark(#e3f1f0,#164449);--sun:#f6b636;--coral:#ff5a5f;--line:light-dark(#dfe9e8,#22494d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;padding-bottom:84px}
+header{background:var(--teal);color:#fff;padding:14px 16px 0;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand h1{font-size:34px;font-weight:800;letter-spacing:.5px}
+.brand p{margin:0;font-size:14px;opacity:.85}
+.lang{flex:none;display:flex;background:#ffffff22;border-radius:999px;padding:3px}
+.lang button{min-height:38px;padding:0 14px;border-radius:999px;background:transparent;color:#fff;font-weight:800;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--sun);color:#12282b}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:8px;margin-top:10px}
+.hero h2{font-size:clamp(26px,7vw,36px);margin-bottom:8px}
+.hero p{margin:0 0 12px;font-size:15px;opacity:.9}
+.hero svg{width:100%;height:auto;display:block}
+.go{background:var(--sun);color:#12282b;font-weight:800;padding:0 18px;margin-bottom:18px}
+main{padding:16px}
+.view[hidden]{display:none}
+.lvl{margin-bottom:22px}
+.lvlh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.badge{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;background:var(--teal);color:#fff}
+.lvl.locked .badge{background:var(--line);color:var(--mute)}
+.lvlh h3{font-size:21px}.lvlh small{display:block;color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--coral);border-radius:9px}
+.ls{display:flex;width:100%;align-items:center;gap:12px;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px}
+.ls b{display:block}.ls span{font-size:14px;color:var(--mute)}
+.ls .st{margin-inline-start:auto;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--teal2);color:var(--teal)}
+:root[data-theme=dark] .ls .st{color:#9fe0da}
+.ls.done .st{background:var(--teal);color:#fff}
+.ls:disabled{opacity:.55;cursor:not-allowed}
+.soon{background:var(--teal2);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--mute)}
+/* lesson */
+.lesson{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto}
+.lesson[hidden]{display:none}
+.lw{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.lhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.x{background:var(--teal2);color:var(--ink);width:44px;flex:none;font-size:22px}
+.dots{display:flex;gap:6px;flex:1}.dots i{flex:1;height:6px;border-radius:6px;background:var(--line)}.dots i.on{background:var(--coral)}
+.kicker{color:var(--coral);font-weight:800;font-size:14px;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h2{font-size:28px;margin-bottom:10px}
+.card p{margin:0 0 12px;font-size:17px}
+.cbt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px;font-weight:800}
+.cbt-clock{background:var(--teal);color:#fff;border-radius:10px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.cbt-clock.low{background:var(--coral)}
+.cbt-grid{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.cbt-grid button{width:40px;height:40px;padding:0;border-radius:8px;background:var(--teal2);color:var(--ink);font-weight:800}
+.cbt-grid button.ans{background:#1c9a6c;color:#fff}
+.cbt-grid button.on{outline:3px solid var(--sun)}
+.cbt-in{width:100%;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--line);margin:6px 0 10px;letter-spacing:1px}
+.cbt-note{font-size:14px;color:var(--mute)}
+.card .ex{background:var(--teal2);border-radius:12px;padding:12px;font-size:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pri{background:var(--teal);color:#fff;font-weight:800;padding:0 20px;flex:1}
+.sec{background:var(--teal2);color:var(--ink);font-weight:700;padding:0 16px}
+.opt{display:block;width:100%;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:12px 14px;margin-top:10px;font-size:16px}
+.opt.ok{border-color:#1c9a6c;background:light-dark(#e6f7ef,#123d30)}
+.opt.no{border-color:var(--coral);background:light-dark(#ffecec,#47202a)}
+.fb{min-height:24px;font-weight:800;margin-top:10px}
+.task{border:3px dashed var(--sun)}
+.big{font-size:60px;line-height:1;margin:6px 0}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:50dvh}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:16px}
+.msg.k{background:var(--card);border:1px solid var(--line);border-end-start-radius:4px;align-self:flex-start}
+.msg.u{background:var(--teal);color:#fff;border-end-end-radius:4px;align-self:flex-end}
+.msg .say{display:block;margin-top:6px;background:none;color:var(--coral);font-weight:800;min-height:32px;padding:0;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{background:var(--teal2);color:var(--ink);font-size:14px;padding:6px 12px;border-radius:999px;text-align:start}
+form.ask{position:sticky;bottom:84px;display:flex;gap:8px;background:var(--bg);padding:10px 0}
+form.ask input{flex:1;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink)}
+form.ask button{background:var(--coral);color:#fff;font-weight:800;padding:0 16px}
+.voice{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 4px}
+.voice[hidden]{display:none}
+#mic{width:84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px #0003}
+#mic svg{width:40px;height:40px}
+#mic.on{background:var(--coral)}
+@media(prefers-reduced-motion:no-preference){#mic.on{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 14px #ff5a5f33}}}
+#micL{font-weight:800;font-size:15px;text-align:center}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+/* progress */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font:800 34px/1 "Baloo 2",sans-serif;color:var(--coral)}
+.stat span{font-size:13px;color:var(--mute)}
+.ladder{display:flex;flex-direction:column-reverse;gap:8px;margin:12px 0 20px}
+.step{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.step.now{border:2px solid var(--coral)}
+.step .bar{flex:1;margin:0}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--teal2);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:10}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.opp{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.opp.best{border-color:var(--teal)}
+.oh{display:flex;gap:14px;align-items:center}
+.ring{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif}
+.oh h3{margin:0;font-size:18px}.oh small{color:var(--mute);display:block;font-size:14px}
+.rq{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+.rq .gap{flex:1}.rq button{font-size:13px;min-height:36px;padding:0 10px}
+.olbl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:10px 0 2px}
+.quote{font:800 20px/1.3 "Baloo 2",sans-serif;color:var(--teal);border-inline-start:5px solid var(--sun);padding:4px 0 4px 12px;margin:0 0 18px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 12px;color:var(--mute);text-decoration:none;font-weight:800;font-size:13px}
+nav a svg{width:24px;height:24px}
+nav a[aria-current=page]{color:var(--coral)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;z-index:30}
+.toast[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.card,.msg{animation:up .25s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+<link rel="stylesheet" href="pics.css">
+<style>
+.role{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.role button{min-height:36px;padding:0 14px;border-radius:999px;background:#ffffff22;color:#fff;font-weight:800;font-size:14px}
+.role button[aria-pressed=true]{background:#fff;color:var(--teal)}
+.who{display:flex;align-items:center;gap:10px;background:var(--teal2);border-radius:14px;padding:8px 12px;margin-bottom:16px;flex-wrap:wrap}
+.who label{font-weight:800;font-size:14px}
+select,input[type=text],input[type=date]{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);color:var(--ink);min-height:44px}
+.who select{flex:1}
+.banner{background:light-dark(#fff4d6,#3a3115);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.sec2{margin:22px 0 10px;font-size:22px}
+.fl{display:grid;gap:10px}
+.fl .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px;font-weight:700;font-size:14px;cursor:pointer;text-align:center}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--teal);background:var(--teal2)}
+.seg label:has(input:focus-visible){outline:3px solid var(--sun)}
+.g{display:flex;width:100%;align-items:center;gap:12px;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 12px;margin-bottom:8px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;background:var(--sun);color:#12282b}
+.g small{display:block;color:var(--mute);font-size:13px}
+.g .mini{margin-inline-start:auto;flex:none;width:70px}
+.flag{color:var(--coral);font-weight:800}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line);padding:4px 2px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.hb .bar{margin:0;height:12px}.hb .bar i{background:var(--teal)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.panel h3{font-size:24px;margin-bottom:4px}
+.danger{background:none;color:var(--coral);font-weight:800;padding:0 8px}
+/* ---------- desktop and tablet landscape: side menu, wider page, columns ---------- */
+@media(min-width:900px){
+.app{max-width:none;padding:0 0 32px 224px}
+nav{top:0;right:auto;width:224px;border-top:0;border-inline-end:1px solid var(--line);padding:24px 12px}
+nav div{max-width:none;display:flex;flex-direction:column;gap:6px}
+nav a{flex-direction:row;gap:12px;padding:12px 14px;font-size:16px;border-radius:14px}
+nav a:hover{background:var(--teal2)}
+nav a[aria-current=page]{background:var(--teal2)}
+header{padding:20px 40px 0}
+.top,.role,.hero{max-width:1040px;margin-inline:auto}
+.role{margin-top:12px}
+.hero{grid-template-columns:minmax(0,1fr) 260px;gap:32px}
+.hero h2{font-size:40px}.hero p{font-size:17px;max-width:46ch}
+main{max-width:1088px;margin:0 auto;padding:28px 24px}
+.lvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:32px}
+.lvlh,.lvl .soon{grid-column:1/-1}.lvl .ls{margin:0}
+#v-match:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+#v-match>:not(.opp){grid-column:1/-1}
+#v-about,#v-ask,#v-progress,#v-girls,#v-sessions{max-width:760px;margin-inline:auto}
+#v-circle .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+form.ask{bottom:0}
+.lw{max-width:760px;padding-top:32px}
+.toast{bottom:32px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="top">
+    <div class="brand"><h1>G-O-B</h1><p id="tag">Bridging girls to a digital future</p></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lHa" aria-pressed="true">Hausa</button><button id="lEn" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <div class="role" role="group" aria-label="Role"><span id="iam">Ni ce:</span><button id="rGirl" aria-pressed="true">Yarinya</button><button id="rSis" aria-pressed="false">Babbar 'Yar'uwa</button></div>
+  <div class="hero">
+    <div>
+      <h2 id="hTitle">Sannu! Ni ce Kaira.</h2>
+      <p id="hSub">Abokiyar karatunki.</p>
+      <button class="go" id="hGo">Fara</button>
+    </div>
+    <svg viewBox="0 0 220 200" aria-hidden="true">
+      <circle cx="150" cy="70" r="46" fill="#f6b636"/>
+      <g stroke="#f6b636" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M150 8v-0M214 70h0"/><path d="M196 24l8-8M104 24l-8-8M210 112l8 4"/></g>
+      <path d="M0 200 Q60 150 120 170 T220 150 V200Z" fill="#ff5a5f"/>
+      <path d="M58 200c0-46 18-74 46-74s46 28 46 74Z" fill="#12282b"/>
+      <path d="M70 200c2-36 14-58 34-58s32 22 34 58Z" fill="#ff5a5f"/>
+      <ellipse cx="104" cy="104" rx="30" ry="34" fill="#12282b"/>
+      <ellipse cx="104" cy="108" rx="19" ry="23" fill="#a8693f"/>
+      <path d="M74 100c4-26 18-36 30-36s26 10 30 36c-8-12-18-18-30-18s-22 6-30 18Z" fill="#f6b636"/>
+      <circle cx="97" cy="106" r="2.4" fill="#12282b"/><circle cx="111" cy="106" r="2.4" fill="#12282b"/>
+      <path d="M97 117q7 6 14 0" stroke="#12282b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="128" y="146" width="26" height="42" rx="5" fill="#fff" transform="rotate(-12 141 167)"/>
+      <rect x="132" y="152" width="18" height="26" rx="2" fill="#0b555b" transform="rotate(-12 141 167)"/>
+      <path d="M136 168l5-6 5 4 5-9" stroke="#f6b636" stroke-width="2.5" fill="none" transform="rotate(-12 141 167)"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="v-about" hidden></section>
+  <section class="view" id="v-learn"></section>
+  <section class="view" id="v-match" hidden></section>
+  <section class="view" id="v-ask" hidden>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <div class="voice" id="voice" hidden><button type="button" id="mic" aria-pressed="false" aria-label="Voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span id="micL"></span></div>
+    <label class="tog" id="spkRow" hidden><span id="spkL"></span><input type="checkbox" id="spk" style="width:24px;height:24px"></label>
+    <form class="ask" id="askF">
+      <input id="askI" autocomplete="off" aria-label="Question">
+      <button id="askB">Aika</button>
+    </form>
+    <p class="note" id="askNote"></p>
+  </section>
+  <section class="view" id="v-progress" hidden></section>
+  <section class="view" id="v-circle" hidden></section>
+  <section class="view" id="v-girls" hidden></section>
+  <section class="view" id="v-sessions" hidden></section>
+</main>
+
+<nav><div id="nav"></div></nav>
+</div>
+
+<div class="lesson" id="lesson" hidden><div class="lw" id="lw"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="pics.js"></script>
+<script>
+{
+const T={
+ ha:{tag:"Girls Opportunity Bridge · Gada zuwa makomar fasahar zamani",hi:"Sannu! Ni ce Kaira.",sub:"Abokiyar karatunki. Mu koyi waya, intanet, AI da hanyar sana'arki tare, mataki-mataki.",start:"Fara koyo",cont:"Ci gaba",learn:"Koyo",ask:"Tambayi Kaira",prog:"Ci gaba",level:"Mataki",lessons:"darussa",locked:"A kulle: gama mataki na baya",soon:"Yana zuwa nan ba da jimawa ba",next:"Na gaba",back:"Baya",quiz:"Gwaji",task:"Aikin yau",ok:"Daidai! Madalla.",no:"Ba haka ba. Sake gwadawa.",did:"Na yi aikin",later:"Zan yi daga baya",done:"Kin gama darasi!",doneSub:"Kin samu maki 10. Ci gaba da haka!",home:"Koma darussa",askAbout:"Tambayi Kaira game da wannan",listen:"Saurara",ph:"Rubuta tambayarki…",send:"Aika",think:"Kaira na tunani…",
+  hello:"Sannu! Ni ce Kaira 🌱 Ki tambaye ni komai game da waya, intanet, AI, ko karatunki. Ba zan tambaye ki sunanki ko lambar wayarki ba.",
+  note:"Kaira AI ce, tana iya yin kuskure. Kar ki rubuta sunanki, adireshi ko lambar waya. Idan wani abu ya dame ki, ki gaya wa Babbar 'Yar'uwarki ko babban da kika amince da shi.",
+  noAI:"Hira da Kaira ba ta aiki a nan. Ki buɗe wannan shafi a claude.ai kuma ki amince da tambayar Claude.",
+  pts:"Maki",ldone:"Darussa",days:"Kwanaki",ladder:"Matakanki",demo:"Buɗe dukkan matakai (don nuni)",reset:"Fara sabo",resetQ:"Tabbas ki goge ci gabanki?",yes:"Eh, goge",saved:"An adana",tasks:"Ayyukan da kika yi",noTasks:"Babu tukuna. Gama darasi ka yi aikin yau.",
+  chips:["Mene ne AI?","Wane aiki ne ya dace da ni?","Wane darussan JAMB ne ake bukata don jinya?","Ta yaya AI ke taimaka wa injiniya?","Ta yaya zan gane damfarar tallafi?","Taimake ni in rubuta CV na farko","Ki yi min tambayoyin hira 3","Taimake ni in tsara lokacin karatu"]},
+ en:{tag:"Girls Opportunity Bridge · Bridging girls to a digital future",hi:"Hello! I'm Kaira.",sub:"Your study buddy. Let's learn phones, the internet, AI and your career path, one step at a time.",start:"Start learning",cont:"Continue",learn:"Learn",ask:"Ask Kaira",prog:"Progress",level:"Level",lessons:"lessons",locked:"Locked: finish the level before",soon:"Coming soon",next:"Next",back:"Back",quiz:"Quiz",task:"Today's task",ok:"Correct! Well done.",no:"Not quite. Try again.",did:"I did the task",later:"I'll do it later",done:"Lesson complete!",doneSub:"You earned 10 points. Keep going!",home:"Back to lessons",askAbout:"Ask Kaira about this",listen:"Listen",ph:"Type your question…",send:"Send",think:"Kaira is thinking…",
+  hello:"Hello! I'm Kaira 🌱 Ask me anything about phones, the internet, AI, or your studies. I will never ask for your name or phone number.",
+  note:"Kaira is an AI and can make mistakes. Don't type your full name, address or phone number. If anything worries you, talk to your Big Sister or a trusted adult.",
+  noAI:"Chat with Kaira isn't available here. Open this page on claude.ai and allow it to ask Claude.",
+  pts:"Points",ldone:"Lessons",days:"Days",ladder:"Your steps",demo:"Unlock all levels (for demos)",reset:"Start over",resetQ:"Really erase your progress?",yes:"Yes, erase",saved:"Saved",tasks:"Tasks you've done",noTasks:"None yet. Finish a lesson and do today's task.",
+  chips:["What is AI?","Which jobs suit me?","Which JAMB subjects do I need for Nursing?","How does AI help an engineer?","How do I spot a scholarship scam?","Help me write my first CV","Ask me 3 interview questions","Help me plan my study time"]}
+};
+
+const T2={
+ ha:{iam:"Ni ce:",girl:"Yarinya",sister:"Babbar 'Yar'uwa",circle:"Da'ira",girls:"'Yan mata",sessions:"Zama",
+  sHi:"Allon Babbar 'Yar'uwa",sSub:"Ki ga da'irarki, ki ɗauki halarta, ki taimaki kowace yarinya ta ci gaba.",sGo:"Ɗauki halarta",
+  nGirls:"'Yan mata",nSess:"Zaman da aka yi",avg:"Matsakaicin darussa",need:"Na buƙatar kulawa",
+  check:"Ki duba waɗannan 'yan mata",missed:"Ba ta zo zama 2 na ƙarshe ba",idle:"Ba ta yi darasi ba cikin kwana 14",notStarted:"Ba ta fara darasi ba tukuna",ok:"Kowa yana tafiya lafiya!",
+  perLesson:"Wa ya gama kowane darasi",add:"Sa sabuwar yarinya",fname:"Suna na farko kawai",spark:"13-16",rise:"16-20",inS:"Tana makaranta",outS:"Ba ta makaranta",area:"Unguwa (ba dole ba)",save:"Ajiye",
+  privacy:"Kar a rubuta sunan iyali, lambar waya ko adireshi.",lessonsDone:"Darussa",att:"Halarta",last:"Koyo na ƙarshe",never:"Ba tukuna",learnAs:"Koyo a matsayin",remove:"Cire",sure:"Tabbas? Danna kuma",markDone:"Ki yi alama kan darussan da ta gama a da'ira:",
+  newS:"Sabon zama",date:"Kwanan wata",taught:"Darasin da aka koyar",came:"Wa ya zo?",saveS:"Ajiye zama",past:"Zaman da suka wuce",cameN:"sun zo",noGirls:"Babu 'yan mata tukuna. Sa ta farko a shafin 'Yan mata.",noSess:"Babu zama tukuna.",
+  sample:"Da'irar misali ce: sunaye na bogi ne, kuma canje-canje ba sa adanuwa.",liveNote:"An adana a G-O-B. Ke da mutanen da kika gayyata ne kawai ke gani.",loading:"Ana lodawa…",
+  learning:"Wace ce ke koyo?",micOff:"Danna ki yi magana da Kaira",micOn:"Ina sauraro… danna idan kin gama",spkAll:"🔊 Kaira ta karanta amsoshi da murya",micNo:"Ba a ba da izinin makirufo ba. Kina iya rubutu.",me:"Ni kaɗai (wayata)",savedS:"An ajiye zama",savedG:"An sa",days:"kwana"},
+ en:{iam:"I am:",girl:"A girl",sister:"Big Sister",circle:"Circle",girls:"Girls",sessions:"Sessions",
+  sHi:"Big Sister dashboard",sSub:"See your circle, take attendance and help every girl keep rising.",sGo:"Take attendance",
+  nGirls:"Girls",nSess:"Sessions held",avg:"Avg lessons",need:"Need a check-in",
+  check:"Check in with these girls",missed:"Missed the last 2 sessions",idle:"No lesson in 14 days",notStarted:"Hasn't started a lesson yet",ok:"Everyone is on track!",
+  perLesson:"Who finished each lesson",add:"Register a girl",fname:"First name only",spark:"13-16",rise:"16-20",inS:"In school",outS:"Out of school",area:"Area (optional)",save:"Save",
+  privacy:"Don't record surnames, phone numbers or addresses.",lessonsDone:"Lessons",att:"Attendance",last:"Last lesson",never:"Not yet",learnAs:"Learn as",remove:"Remove",sure:"Sure? Tap again",markDone:"Tick the lessons she finished in the circle:",
+  newS:"New session",date:"Date",taught:"Lesson taught",came:"Who came?",saveS:"Save session",past:"Past sessions",cameN:"came",noGirls:"No girls yet. Register the first one on the Girls tab.",noSess:"No sessions yet.",
+  sample:"Sample circle: made-up names, and changes aren't saved.",liveNote:"Saved in G-O-B. Only you and people you invite can see it.",loading:"Loading…",
+  learning:"Who is learning?",micOff:"Tap and talk to Kaira",micOn:"Listening… tap when you finish",spkAll:"🔊 Kaira reads answers aloud",micNo:"Microphone not allowed. You can still type.",me:"Just me (my own phone)",savedS:"Session saved",savedG:"Registered",days:"days"}
+};
+for(const l of ["ha","en"])Object.assign(T[l],T2[l]);
+const L=(a,b)=>({ha:a,en:b});
+const LEVELS=[
+ {n:1,name:L("Tushen waya da intanet","Digital basics"),sub:L("Waya, tsaro, bincike da WhatsApp","Phone, safety, search and WhatsApp"),lessons:[
+  {id:"1a",t:L("Ki san wayarki","Know your phone"),s:L("Maɓallai, caji da saituna","Buttons, charging and settings"),
+   cards:[[L("Wayarki kayan aiki ce","Your phone is a tool"),L("Waya ba don kira kawai ba ce. Da ita za ki iya karatu, bincike, rubutu, da koyon sana'a. Kamar allo da littafi ne a hannunki.","A phone is not only for calls. With it you can study, search, write and learn a skill. It's like a blackboard and a book in your hand."),L("Misali: Amina tana amfani da wayarta don sauraron darasin Turanci kowace safiya.","Example: Amina uses her phone to listen to an English lesson every morning.")],
+    [L("Sassan waya","Parts of a phone"),L("Allon taɓawa (screen), maɓallin kunnawa, maɓallin sauti, da wurin caji. A saman allo akwai alamar baturi (%), sigina, da data.","The touch screen, power button, volume buttons and charging port. At the top of the screen are the battery (%), signal and data icons."),L("Ki duba saman allonki yanzu: nawa ne baturinki?","Look at the top of your screen now: how much battery do you have?")],
+    [L("Ajiye baturi da data","Save battery and data"),L("Rage hasken allo, rufe manhajojin da ba ki amfani da su, kuma kunna 'Data saver' a Saituna (Settings). Wannan zai ajiye miki kuɗi.","Lower screen brightness, close apps you are not using, and turn on 'Data saver' in Settings. This saves you money."),L("Saituna → Network → Data saver","Settings → Network → Data saver")]],
+   quiz:[[L("Ina za ki kunna Data saver?","Where do you turn on Data saver?"),[L("A Saituna (Settings)","In Settings"),L("A cikin kamara","In the camera"),L("A wurin caji","At the charging port")],0],
+    [L("Wanne ne zai ajiye baturi?","Which one saves battery?"),[L("Ƙara hasken allo","Making the screen brighter"),L("Rage hasken allo","Lowering screen brightness"),L("Buɗe manhajoji da yawa","Opening many apps")],1]],
+   task:L("Nemo Data saver a wayarki ki kunna shi. Sannan ki duba nawa data kika yi amfani da ita a wannan wata.","Find Data saver on your phone and turn it on. Then check how much data you used this month.")},
+  {id:"1b",t:L("Tsaro a yanar gizo","Staying safe online"),s:L("Kalmar sirri, OTP da baƙi","Passwords, OTPs and strangers"),
+   cards:[[L("Kulle wayarki","Lock your phone"),L("Sa PIN ko tsari (pattern) a wayarki. Kar ki yi amfani da 1234 ko ranar haihuwarki. Kar ki gaya wa kowa PIN ɗinki.","Put a PIN or pattern on your phone. Don't use 1234 or your birthday. Don't tell anyone your PIN."),L("PIN mai kyau: lambobi 6 da ba su da sauƙin tsammani.","A good PIN: 6 numbers that are hard to guess.")],
+    [L("Kar ki taɓa raba OTP","Never share an OTP"),L("Idan wani ya kira ya ce 'an aiko miki da lamba, karanta min ita', ɗan damfara ne. Banki ko kamfanin waya ba za su taɓa tambayar OTP ɗinki ba.","If someone calls and says 'a code was sent to you, read it to me', it is a scammer. A bank or phone company will never ask for your OTP."),L("Ki katse kiran, ki gaya wa babban da kika amince da shi.","Hang up and tell a trusted adult.")],
+    [L("Baƙi a yanar gizo","Strangers online"),L("Kar ki tura hotunanki, adireshinki ko inda kike zuwa ga wanda ba ki sani ba. Idan wani ya sa ki ji tsoro ko kunya, ba laifinki ba ne. Ki toshe shi ki gaya wa Babbar 'Yar'uwarki.","Don't send your photos, address or location to people you don't know. If someone makes you feel scared or ashamed, it is not your fault. Block them and tell your Big Sister."),L("Toshe (Block) → Rahoto (Report) → Gaya wa wani","Block → Report → Tell someone")]],
+   quiz:[[L("Wani ya ce ki karanta masa OTP. Me za ki yi?","Someone asks you to read them your OTP. What do you do?"),[L("Na karanta masa","Read it to them"),L("Na katse kiran na gaya wa wani","Hang up and tell someone"),L("Na tura masa ta SMS","Send it by SMS")],1],
+    [L("Wanne PIN ne ya fi ƙarfi?","Which PIN is strongest?"),[L("1234","1234"),L("Ranar haihuwata","My birthday"),L("Lambobi 6 masu wuyar tsammani","6 hard-to-guess numbers")],2]],
+   task:L("Ki tabbata wayarki tana da PIN ko tsari. Idan babu, ki sa yau.","Make sure your phone has a PIN or pattern. If not, set one today.")},
+  {id:"1c",t:L("Bincike da wayo","Searching smart"),s:L("Kalmomi masu muhimmanci, duba tushe","Keywords and checking sources"),
+   cards:[[L("Yi amfani da kalmomi masu muhimmanci","Use key words"),L("Maimakon rubuta dogon jumla, rubuta kalmomi 2 zuwa 4 masu muhimmanci. Kina iya rubutu da Hausa ko Turanci.","Instead of a long sentence, type 2 to 4 important words. You can search in Hausa or English."),L("Maimakon 'ina so in san yadda ake yin kek' → 'yadda ake kek'","Instead of 'I want to know how to bake a cake' → 'how to bake cake'")],
+    [L("Duba wurare biyu","Check two places"),L("Kar ki yarda da abu daga shafi ɗaya kawai. Duba shafi na biyu. Idan sun yi daidai, bayanin yana iya zama gaskiya.","Don't trust something from just one website. Check a second one. If they agree, the information is more likely true."),L("Tambayi kanki: wa ya rubuta wannan? Me yasa?","Ask yourself: who wrote this? Why?")],
+    [L("Talla ba amsa ba ce","Ads are not answers"),L("Sakamakon farko da aka rubuta 'Ad' ko 'Sponsored' talla ne. Wani yana biyan kuɗi don ki gan shi.","The first results marked 'Ad' or 'Sponsored' are adverts. Someone paid for you to see them."),L("Gungura ƙasa kaɗan don ganin sakamakon gaske.","Scroll down a little to see real results.")]],
+   quiz:[[L("Wanne bincike ne ya fi kyau?","Which search is better?"),[L("'yadda ake ajiye data'","'how to save data'"),L("'don Allah ina so wani ya gaya min...'","'please I want someone to tell me...'"),L("'?'","'?'")],0],
+    [L("Me 'Sponsored' ke nufi?","What does 'Sponsored' mean?"),[L("Amsa mafi kyau","The best answer"),L("Talla ce da aka biya","A paid advert"),L("Labarin gwamnati","Government news")],1]],
+   task:L("Bincika 'yadda ake ajiye data a waya' ki samo shawarwari 2 daga shafuka 2 daban.","Search 'how to save phone data' and find 2 tips from 2 different websites.")},
+  {id:"1d",t:L("WhatsApp don koyo","WhatsApp for learning"),s:L("Saƙon murya, rukuni, labaran ƙarya","Voice notes, groups, fake news"),
+   cards:[[L("Saƙon murya","Voice notes"),L("Riƙe makirufo ki yi magana. Za ki iya sauraron darasi daga Babbar 'Yar'uwarki sau da yawa har sai kin gane.","Hold the mic button and speak. You can replay a lesson from your Big Sister as many times as you need."),L("Kina iya saurare a hankali: danna 1x → 1.5x.","You can change speed: tap 1x → 1.5x.")],
+    [L("Kare sirrinki","Protect your privacy"),L("A Saituna → Sirri (Privacy), sa 'Wa zai iya saka ni a rukuni' zuwa 'Lambobina'. Haka baƙi ba za su saka ki a rukuni ba.","In Settings → Privacy → Groups, set 'Who can add me' to 'My contacts'. Then strangers can't add you to groups."),L("Haka kuma ki ɓoye hoton bayaninki daga baƙi.","Also hide your profile photo from strangers.")],
+    [L("Kar ki yaɗa labaran ƙarya","Don't spread fake news"),L("Saƙon da aka rubuta 'Forwarded many times' sau da yawa ba gaskiya ba ne. Kafin ki tura, ki tambaya: wa ya faɗa? Ina shaida?","A message marked 'Forwarded many times' is often not true. Before you forward, ask: who said it? Where is the proof?"),L("Idan ba ki tabbata ba, kar ki tura.","If you're not sure, don't forward.")]],
+   quiz:[[L("Saƙo ya ce 'Forwarded many times'. Me za ki yi?","A message says 'Forwarded many times'. What do you do?"),[L("Na tura wa kowa nan da nan","Forward it to everyone"),L("Na duba gaskiyarsa kafin na tura","Check if it's true before forwarding"),L("Na goge wayata","Delete my phone")],1],
+    [L("Ta yaya za ki hana baƙi saka ki a rukuni?","How do you stop strangers adding you to groups?"),[L("Saituna → Sirri → Rukuni → Lambobina","Settings → Privacy → Groups → My contacts"),L("Kashe waya","Turn off the phone"),L("Canja sunana","Change my name")],0]],
+   task:L("Ki canja saitin rukunin WhatsApp ɗinki zuwa 'Lambobina'.","Change your WhatsApp group setting to 'My contacts'.")}
+ ]},
+ {n:2,name:L("AI a rayuwar yau da kullum","Everyday AI"),sub:L("Mene ne AI, tambaya mai kyau, gaskiya","What AI is, good questions, truth"),lessons:[
+  {id:"2a",t:L("Mene ne AI?","What is AI?"),s:L("Kwamfuta da ke koyo daga misalai","Computers that learn from examples"),
+   cards:[[L("AI a sauƙaƙe","AI made simple"),L("AI (Artificial Intelligence) shiri ne na kwamfuta da ya koyi abubuwa daga misalai masu yawa, kamar yadda yaro ke koyon magana ta hanyar jin mutane.","AI (Artificial Intelligence) is a computer program that learned from many examples, the way a child learns to talk by hearing people."),L("Ba mutum ba ne, ba aljani ba ne. Kayan aiki ne.","It is not a person and not magic. It's a tool.")],
+    [L("Kina amfani da AI tuni","You already use AI"),L("Rubutu da murya, fassara daga Turanci zuwa Hausa, da shawarwarin bidiyo a YouTube duk AI ne. Kaira ma AI ce.","Voice typing, translating English to Hausa, and video suggestions on YouTube all use AI. Kaira is AI too."),L("Ki faɗi wani abu da kika gani a wayarki da AI ke yi.","Name one thing on your phone that uses AI.")],
+    [L("Abin da AI ba ta iya ba","What AI can't do"),L("AI ba ta da ji kamar mutum, ba ta san komai ba, kuma tana iya yin kuskure. Ke ce mai yanke shawara, ba AI ba.","AI has no feelings like a person, doesn't know everything, and can make mistakes. You make the decisions, not the AI."),L("AI kamar kalkuleta ce mai magana: mai taimako, amma ke ce mai tunani.","AI is like a talking calculator: helpful, but you do the thinking.")]],
+   quiz:[[L("Wanne ne misalin AI?","Which is an example of AI?"),[L("Fassara Turanci zuwa Hausa a waya","Translating English to Hausa on a phone"),L("Fitilar caji","A charging light"),L("Littafin takarda","A paper book")],0],
+    [L("Wa ke yanke shawara?","Who makes the decisions?"),[L("AI","The AI"),L("Ni","Me"),L("Waya","The phone")],1]],
+   task:L("Nemo abu ɗaya a wayarki da ke amfani da AI (kamar rubutu da murya) ki gwada shi.","Find one thing on your phone that uses AI (like voice typing) and try it.")},
+  {id:"2b",t:L("Yin tambaya mai kyau","Asking good questions"),s:L("Girke-girken tambaya: wa, me, yaya","The question recipe: who, what, how"),
+   cards:[[L("Girke-girken tambaya","The question recipe"),L("Tambaya mai kyau tana da abubuwa uku: 1) Ke wace ce, 2) Me kike so, 3) Ta yaya kike so amsar ta kasance.","A good question has three parts: 1) Who you are, 2) What you want, 3) How you want the answer."),L("'Ni ɗaliba ce 'yar shekara 15. Ki bayyana min photosynthesis. Da Hausa mai sauƙi, a layi 3.'","'I'm a 15-year-old student. Explain photosynthesis. In simple Hausa, in 3 lines.'")],
+    [L("Kara bayani","Add detail"),L("Idan amsar ba ta yi miki ba, kar ki daina. Ki ce: 'Ki sauƙaƙa', 'Ba ni misali', ko 'Da Hausa don Allah'.","If the answer doesn't help, don't give up. Say: 'Make it simpler', 'Give me an example', or 'In Hausa please'."),L("Tambaya ta biyu sau da yawa ta fi ta farko.","The second question is often better than the first.")],
+    [L("Koyo, ba kwafi ba","Learn, don't copy"),L("Yi amfani da AI don fahimta, ba don kwafin aikin gida ba. Ki ce: 'Ba ni alamu, kar ki ba ni amsar'.","Use AI to understand, not to copy homework. Say: 'Give me hints, not the answer'."),L("Malamarki za ta so ki fahimta, ba ki kwafa ba.","Your teacher wants you to understand, not copy.")]],
+   quiz:[[L("Wace tambaya ce ta fi kyau?","Which question is better?"),[L("'Kimiyya'","'Science'"),L("'Ni 'yar aji 2 ce. Ki bayyana min ruwan sama da sauƙi, da misali.'","'I'm in JSS2. Explain rain simply, with an example.'"),L("'Ka faɗa'","'Tell me'")],1],
+    [L("Amsar ta yi wuya. Me za ki ce?","The answer is too hard. What do you say?"),[L("'Ki sauƙaƙa min'","'Make it simpler'"),L("Na rufe waya","Close the phone"),L("Na kwafa kawai","Just copy it")],0]],
+   task:L("Je zuwa 'Tambayi Kaira' ki yi tambaya ta amfani da girke-girken: wace ce ke, me kike so, ta yaya.","Go to 'Ask Kaira' and ask a question using the recipe: who you are, what you want, how.")},
+  {id:"2c",t:L("AI na iya yin kuskure","AI can be wrong"),s:L("Duba gaskiya, hotunan ƙarya","Fact-checking and fake pictures"),
+   cards:[[L("AI tana iya ƙirƙira","AI can make things up"),L("Wani lokaci AI tana bayar da amsa da ta yi kama da gaskiya amma ba gaskiya ba ce. Wannan ake kira 'hallucination'.","Sometimes AI gives an answer that sounds true but isn't. This is called a 'hallucination'."),L("Don haka, abubuwa masu muhimmanci kamar lafiya ko kuɗi, ki tambayi masani.","So for important things like health or money, ask an expert.")],
+    [L("Hotuna da bidiyo na ƙarya","Fake photos and videos"),L("AI na iya yin hoto ko murya na ƙarya na wani mutum. Idan wani abu ya yi ban mamaki sosai, ki yi shakka.","AI can make fake photos or voices of real people. If something looks too shocking, be careful."),L("Duba: hannaye, rubutu a bango, da idanu sau da yawa ba su yi daidai ba a hotunan AI.","Check: hands, writing in the background and eyes are often wrong in AI pictures.")],
+    [L("Gwaji uku","Three checks"),L("1) Shin ya yi daidai da abin da na sani? 2) Shin wani wuri ya faɗi haka? 3) Shin malama ko Babbar 'Yar'uwa ta yarda?","1) Does it match what I know? 2) Does another source say so? 3) Does my teacher or Big Sister agree?"),L("Ke ce mai binciken gaskiya!","You are the fact-checker!")]],
+   quiz:[[L("AI ta faɗi wani abu game da magani. Me za ki yi?","AI tells you something about medicine. What do you do?"),[L("Na yi kawai","Just do it"),L("Na tambayi likita ko ma'aikaciyar lafiya","Ask a doctor or health worker"),L("Na tura wa kowa","Forward it to everyone")],1],
+    [L("Me ake kira idan AI ta ƙirƙira amsa?","What is it called when AI makes up an answer?"),[L("Hallucination","Hallucination"),L("Download","Download"),L("Charging","Charging")],0]],
+   task:L("Tambayi Kaira wani abu da kika riga kika sani amsarsa. Shin ta yi daidai?","Ask Kaira something you already know the answer to. Did she get it right?")},
+  {id:"2d",t:L("AI don burinki","AI for your goals"),s:L("Tsarin karatu, sana'a, wasiƙa","Study plans, small business, letters"),
+   cards:[[L("Tsara karatunki","Plan your studies"),L("AI na iya taimaka miki ki tsara lokacin karatu tsakanin makaranta, aikin gida da ayyukan gida.","AI can help you plan study time around school, chores and family duties."),L("'Ki tsara min jadawalin karatu na mako 1, awa 1 a kowace rana bayan Magriba.'","'Make me a 1-week study plan, 1 hour each day after Maghrib.'")],
+    [L("Fara ƙaramar sana'a","Start a small business"),L("Kina ɗinki, kitso, ko girki? AI na iya taimaka miki ki lissafa farashi, rubuta talla, ko tsara kasuwanci.","Do you sew, braid hair or cook? AI can help you price items, write an advert or plan a small business."),L("'Ina sayar da kunun aya. Ki taimaka min in rubuta talla ta WhatsApp.'","'I sell tiger-nut drink. Help me write a WhatsApp advert.'")],
+    [L("Gaskiya da mutunci","Honesty and respect"),L("Yi amfani da AI cikin gaskiya: kar ki yaudari mutane, kar ki yi hotunan ƙarya na wasu. Yi amfani da shi don ki girma, ki kuma taimaki wasu.","Use AI honestly: don't trick people or make fake pictures of others. Use it to grow and to help others."),L("Mataki na gaba: ki koya wa ƙanwarki abin da kika koya!","Next step: teach your younger sister what you learned!")]],
+   quiz:[[L("Wanne ne amfani mai kyau na AI?","Which is a good use of AI?"),[L("Yin hoton ƙarya na abokiyata","Making a fake photo of my friend"),L("Tsara jadawalin karatu","Planning a study timetable"),L("Kwafar jarrabawa","Copying in an exam")],1],
+    [L("Me za ki yi bayan kin koya?","What can you do after you learn?"),[L("Na koya wa wasu","Teach others"),L("Na ɓoye","Keep it hidden"),L("Na manta","Forget it")],0]],
+   task:L("Tambayi Kaira ta tsara miki jadawalin karatu na mako ɗaya.","Ask Kaira to make you a one-week study plan.")}
+ ]},
+ {n:3,name:L("Hanyar makomata","My career path"),sub:L("Sana'a, kwas, tallafi, CV da hira","Careers, courses, scholarships, CV and interviews"),lessons:[
+  {id:"3a",t:L("Ƙwarewata da burina","My strengths and dream jobs"),s:L("Gwajin sana'a tare da Kaira","A career quiz with Kaira"),
+   cards:[[L("Me kika fi iyawa?","What are you good at?"),L("Kowace yarinya tana da baiwa. Wasu sun iya lissafi, wasu sun iya mu'amala da mutane, wasu sun iya zane ko gyaran abubuwa. Baiwarki tana nuna miki ayyukan da za ki ji daɗin yi.","Every girl has strengths. Some are good with numbers, some with people, some with drawing or fixing things. Your strengths point to jobs you may enjoy."),L("Misali: Idan ƙawayenki suna zuwa wurinki don ki bayyana musu lissafi, kina da baiwar koyarwa.","Example: If friends come to you to explain maths, you have a teaching strength.")],
+    [L("Ayyuka da yawa, hanyoyi da yawa","Many jobs, many paths"),L("Ma'aikaciyar jinya, malama, likitar magunguna, akanta, mai haɗa manhajar kwamfuta, mai zanen kaya, 'yar jarida, masaniyar noma. Mata a Kaduna suna yin duk waɗannan ayyuka.","Nurse, teacher, pharmacist, accountant, software developer, fashion designer, journalist, agricultural scientist. Women in Kaduna do all these jobs."),L("Tambayi kanki: wace matsala nake so in warware a unguwarmu?","Ask yourself: what problem do I want to solve in my community?")],
+    [L("Gwajin sana'a da Kaira","Career quiz with Kaira"),L("Gaya wa Kaira abubuwa uku da kike so, da darussan da kika fi ƙwarewa. Ki ce ta ba ki ayyuka 5 da suka dace da ke, da abin da kowanne yake bukata.","Tell Kaira three things you love doing and your best subjects. Ask her for 5 jobs that fit you and what each one needs."),L("'Ni 'yar SS2 ce. Ina son Biology da taimakon mutane. Wane ayyuka 5 ne suka dace da ni?'","'I'm in SS2. I love Biology and helping people. Which 5 jobs suit me?'")]],
+   quiz:[[L("Zainab tana son zane da ɗinkin kaya. Wane aiki ne zai dace da ita?","Zainab loves drawing and making clothes. Which job could fit her?"),[L("Mai zanen kaya","Fashion designer"),L("Matuƙiyar jirgi","Pilot"),L("Babu ko ɗaya","None")],0],
+    [L("Me za ki gaya wa Kaira don gwajin sana'a mai kyau?","What should you tell Kaira for a good career quiz?"),[L("Lambar wayata","My phone number"),L("Abin da nake so da darussan da na fi iyawa","What I love and my best subjects"),L("Ba komai","Nothing")],1]],
+   task:L("Rubuta baiwarki 3 da ayyuka 2 da kike buri a littafinki. Ki nuna wa Babbar 'Yar'uwarki.","Write 3 strengths and 2 dream jobs in your notebook. Show your Big Sister.")},
+  {id:"3j",t:L("AI a kowane aiki","AI in every job"),s:L("Ma'aikaciyar jinya, injiniya, mai gasa burodi","Nurse, engineer, baker"),
+   cards:[[L("AI mataimakiya ce, ba mai maye gurbi ba","AI assists, it doesn't take over"),L("A yau kusan kowane aiki yana amfani da AI don yin aiki da sauri. AI ba ta karɓe aikin mutum ba, tana taimaka masa. Wadda ta iya amfani da AI za ta fi saurin ci gaba a aikinta.","Today almost every job uses AI to work faster. AI doesn't take the person's job; it helps them. A woman who knows how to use AI moves ahead faster in her work."),L("Ke ce mai ilimi da hukunci. AI tana rage miki lokaci.","You bring the knowledge and judgement. AI saves you time.")],
+    [L("Misalai uku","Three examples"),L("Ma'aikaciyar jinya: AI na taimaka mata ta tsara jadawalin magunguna da rubuta rahoto, amma ita ce ke duba mara lafiya. Injiniya: AI na taimaka mata ta lissafa da duba zane da sauri. Mai gasa burodi: AI na taimaka mata ta lissafa farashi, rubuta talla da tsara oda.","Nurse: AI helps her plan medicine schedules and write reports, but she is the one who checks the patient. Engineer: AI helps her calculate and check designs faster. Baker: AI helps her price cakes, write adverts and plan orders."),L("Tambayi Kaira: 'Ta yaya AI ke taimaka wa [aikin burinki]?'","Ask Kaira: 'How does AI help a [your dream job]?'")],
+    [L("Fara koyo tun yanzu, kar ki daina mafarki","Start early, keep dreaming"),L("Abin da kike sha'awa, fara koyonsa tun yanzu, kafin JAMB. Idan lokacin zaɓen kwas ya zo, za ki riga kin sani. Kuma burinki ba shi da ranar ƙarewa: ko kin shiga jami'a yanzu, ko daga baya, ko bayan aure, za ki iya ci gaba da karatu da koyo.","Whatever you're passionate about, start learning it now, before JAMB. When it's time to choose a course, you'll already know. And your dream has no end date: whether you go to university now, later, or after marriage, you can keep studying and learning."),L("Mata da yawa suna komawa karatu bayan aure, misali ta hanyar karatun nesa (distance learning).","Many women go back to study after marriage, for example through distance learning.")]],
+   quiz:[[L("Me AI ke yi wa ma'aikaciyar jinya?","What does AI do for a nurse?"),[L("Tana taimaka mata ta yi aiki da sauri","Helps her work faster"),L("Tana maye gurbinta gaba ɗaya","Replaces her completely"),L("Ba komai","Nothing")],0],
+    [L("Yaushe ya kamata ki fara koyon abin da kike sha'awa?","When should you start learning what you're passionate about?"),[L("Bayan JAMB kawai","Only after JAMB"),L("Tun yanzu","Starting now"),L("Ba zan taɓa ba","Never")],1]],
+   task:L("Tambayi Kaira hanyoyi 3 da AI ke taimaka wa aikin burinki. Rubuta su ki nuna wa Babbar 'Yar'uwarki.","Ask Kaira for 3 ways AI helps in your dream job. Write them down and show your Big Sister.")},
+  {id:"3b",t:L("Wane kwas ne ke kai wa wane aiki?","Which course leads to which job?"),s:L("Haɗin darussan JAMB","JAMB subject combinations"),
+   cards:[[L("Daga darasi zuwa aiki","From subject to job"),L("Kowane kwas a jami'a yana bukatar wasu darussa. A jarrabawar UTME (JAMB) kina rubuta darussa 4: Turanci (Use of English) da wasu 3 da suka dace da kwas ɗinki. Kuma kina bukatar credit 5 a WAEC ko NECO, yawanci har da Turanci da Lissafi.","Every university course needs certain subjects. In the UTME (JAMB) you write 4 subjects: Use of English plus 3 that match your course. You also need 5 credits in WAEC or NECO, usually including English and Maths."),L("Don haka zaɓin darussanki a SS1 yana da muhimmanci sosai. Fara koyon abin da kike sha'awa tun yanzu, don idan JAMB ta zo, kin riga kin sani.","So the subjects you choose in SS1 really matter. Start learning what you love now, so when JAMB comes you already know.")],
+    [L("Misalai","Examples"),L("Likitanci ko Jinya: Turanci, Biology, Chemistry, Physics. Kimiyyar Kwamfuta: Turanci, Lissafi, Physics, da Chemistry ko Biology. Akanta: Turanci, Lissafi, Economics da ƙari ɗaya. Shari'a (Law): Turanci, Literature, da darussan fasaha 2 kamar Government ko IRS/CRS.","Medicine or Nursing: English, Biology, Chemistry, Physics. Computer Science: English, Maths, Physics, and Chemistry or Biology. Accounting: English, Maths, Economics and one more. Law: English, Literature, and 2 arts subjects such as Government or IRS/CRS."),L("Waɗannan misalai ne na yau da kullum. Kowace jami'a na iya bambanta.","These are common examples. Each university can differ.")],
+    [L("Ki tabbatar kafin ki zaɓa","Check before you choose"),L("Bukatun suna canzawa kowace shekara. Ki duba littafin bukatun JAMB na hukuma (brochure) da shafin jami'ar, kuma ki tambayi malaminki ko Babbar 'Yar'uwarki.","Requirements change every year. Check the official JAMB brochure and the university's website, and ask your teacher or Big Sister."),L("Kaira na iya ba ki misali, amma littafin JAMB ne gaskiya ta ƙarshe.","Kaira can give examples, but the JAMB brochure has the final word.")]],
+   quiz:[[L("Darussa nawa ake rubutawa a UTME?","How many subjects do you write in the UTME?"),[L("2","2"),L("4, har da Turanci","4, including English"),L("9","9")],1],
+    [L("Kina son Kimiyyar Kwamfuta. Wane darasi ne dole?","You want Computer Science. Which subject is a must?"),[L("Lissafi (Mathematics)","Mathematics"),L("Waƙa","Music"),L("Girki","Food and Nutrition")],0]],
+   task:L("Zaɓi kwas ɗaya da kike buri. Tambayi Kaira darussan JAMB da yake bukata, sannan ki tambayi malaminki ko darussanki na SS sun dace.","Pick one dream course. Ask Kaira which JAMB subjects it needs, then ask your teacher if your SS subjects match.")},
+  {id:"3k",t:L("Amfani da kwamfuta","Using a computer"),s:L("Linzami, madannai, shiga (log in) da cike fom","Mouse, keyboard, logging in and online forms"),
+   cards:[[L("Linzami (mouse) da madannai (keyboard)","Mouse and keyboard"),L("Linzami yana motsa kibiya a allo. Danna maɓallin hagu sau ɗaya don zaɓa. Juya ƙaramin ƙafafun don sauka ko hawa. A madannai: Shift don babban harafi, Backspace don goge harafin da ke baya, Enter don tabbatarwa ko sabon layi.","The mouse moves the arrow on the screen. Click the left button once to choose. Roll the small wheel to scroll up and down. On the keyboard: Shift for a capital letter, Backspace to delete the letter before the cursor, Enter to confirm or start a new line."),L("Gwada: buga cikakken sunanki, ki goge harafi ɗaya da Backspace, sannan ki sake buga shi.","Practise: type your full name, delete one letter with Backspace, then type it again.")],
+    [L("Shiga (log in) da fita (log out)","Logging in and out"),L("Kowane shafi mai muhimmanci yana neman lamba ko suna (username) da kalmar sirri. Ki buga su daidai yadda suke, harafi da harafi. Ki duba ko Caps Lock yana kunne. Bayan kin gama a kwamfutar jama'a, ki fita (log out) koyaushe.","Every important site asks for a number or username and a password. Type them exactly as they are, character by character. Check whether Caps Lock is on. When you finish on a shared computer, always log out."),L("A ranar jarrabawa za a ba ki lamba a takardar rajistarki. Dole ki buga ta daidai.","On exam day you use the number on your registration slip. You must type it exactly.")],
+    [L("Cike fom a intanet","Filling an online form"),L("Fom yana da akwatuna (fields). Alamar * tana nufin dole ne. Akwai jerin zaɓi (dropdown), maɓallin ɗora hoto (upload), da maɓallin aikawa (submit). Ki rubuta sunanki daidai kamar yadda yake a NIN ɗinki. Ki duba komai kafin ki danna submit, sannan ki ajiye ko buga shafin tabbatarwa.","A form has boxes called fields. A * means the field is required. There are dropdown lists, an upload button for your photo, and a submit button. Write your name exactly as it is on your NIN. Check everything before you click submit, then save or print the confirmation page."),L("Sunan da bai yi daidai da NIN ba yana iya hana rajistarki.","A name that doesn't match your NIN can block your registration.")]],
+   quiz:[[L("Wane maɓalli ne ke goge harafin da ke bayan kibiyar rubutu?","Which key deletes the letter before the cursor?"),[L("Shift","Shift"),L("Backspace","Backspace"),L("Enter","Enter")],1],
+    [L("Kin gama amfani da kwamfutar cibiya. Me za ki yi?","You finished using a computer at a centre. What do you do?"),[L("Na fita (log out)","Log out"),L("Na bar shi a buɗe","Leave it open"),L("Na rubuta kalmar sirrina a takarda kusa da ita","Write my password on paper next to it")],0]],
+   task:L("A zaman kwamfuta: buga sunanki da jumla 3 game da burinki, sannan ki shiga ki fita daga gwajin CBT na G-O-B (maɓallin da ke ƙasa) tare da Babbar 'Yar'uwarki.","In your computer session: type your name and 3 sentences about your dream, then log in and out of the G-O-B practice CBT (button below) with your Big Sister."),tool:"cbt"},
+  {id:"3l",t:L("Gwajin jarrabawar CBT","Practise a CBT exam"),s:L("Jarrabawa mai lokaci a kwamfuta","A timed test on a computer"),
+   cards:[[L("Mene ne CBT?","What is CBT?"),L("CBT na nufin jarrabawa a kwamfuta (computer-based test). Jarrabawar UTME ta JAMB ana yin ta a kwamfuta tun 2015. Kina zaune a gaban kwamfuta a cibiyar CBT da aka amince da ita, kina danna amsa, agogo yana ƙirga lokaci. UTME ta 2027 za a yi ta 15 zuwa 25 ga Maris 2027.","CBT means computer-based test. JAMB's UTME has been taken on computers since 2015. You sit at a computer in an accredited CBT centre, click your answers, and a clock counts down. The 2027 UTME runs from 15 to 25 March 2027."),L("Idan kin gwada kafin ranar, kwamfuta ba za ta ci maki naki ba.","If you practise before the day, the computer won't cost you marks.")],
+    [L("Yadda ake tafiya cikin jarrabawa","Moving through the test"),L("Karanta tambaya, danna amsa ɗaya. Yi amfani da Na gaba (Next) da Na baya (Previous). Jerin lambobi yana nuna waɗanda kika amsa da waɗanda ba ki amsa ba. Idan tambaya ta yi wuya, tsallake ta ki dawo. Ki kalli agogo. Ki tura (submit) idan kin gama kawai: bayan haka ba za ki iya canzawa ba.","Read the question and click one answer. Use Next and Previous. The number grid shows which questions you answered and which you didn't. If a question is hard, skip it and come back. Watch the clock. Submit only when you're done: after that you can't change anything."),L("Amsa masu sauƙi da farko, sannan ki koma kan masu wuya.","Answer the easy ones first, then go back to the hard ones.")],
+    [L("Ranar jarrabawa","Exam day"),L("Ki duba takardar rajistarki kwanaki kafin ranar: cibiya, rana da lokaci. Ki je da wuri. Za a ɗauki zanen yatsanki (biometric) don tabbatar da ke ce. Ba a shiga da waya. Idan kwamfuta ta tsaya, ki ɗaga hannu ki nemi taimako, kar ki firgita.","Check your registration slip days before: centre, date and time. Arrive early. Your fingerprint is checked to confirm it's you. Phones aren't allowed in. If the computer freezes, raise your hand and ask for help; don't panic."),L("Bayanai na hukuma suna a shafin JAMB (jamb.gov.ng) kawai.","Official information is only on the JAMB website (jamb.gov.ng).")]],
+   quiz:[[L("Tambaya ta yi miki wuya a jarrabawar CBT. Me za ki yi?","A question is too hard in your CBT. What do you do?"),[L("Na tsallake ta na dawo daga baya","Skip it and come back later"),L("Na tura (submit) nan da nan","Submit right away"),L("Na kashe kwamfuta","Turn off the computer")],0],
+    [L("Za ki iya canza amsa bayan kin tura (submit)?","Can you change answers after you submit?"),[L("Eh","Yes"),L("A'a","No")],1]],
+   task:L("Yi gwajin CBT na G-O-B (tambayoyi 10, minti 10) a kwamfuta. Rubuta makinki da lokacin da kika ɗauka a littafinki.","Take the G-O-B practice CBT (10 questions, 10 minutes) on a computer. Write your score and time in your notebook."),tool:"cbt"},
+  {id:"3c",t:L("Neman tallafin karatu da damammaki","Finding scholarships and opportunities"),s:L("Inda za a samu, bukatu da damfara","Where to look, requirements and scams"),
+   cards:[[L("Ina damammaki suke?","Where opportunities hide"),L("Ana sanar da tallafin karatu, horo kyauta, gasa da jagoranci a allon sanarwa na makaranta, rediyo, shafukan gwamnatin jiha, da shafukan ƙungiyoyi amintattu. Shafin Damammaki na G-O-B yana nuna waɗanda suka dace da ke.","Scholarships, free trainings, competitions and mentorships are announced on school notice boards, radio, state government websites and trusted organisations' pages. The G-O-B Opportunities tab shows ones that fit you."),L("Ki tambayi Babbar 'Yar'uwarki ta tabbatar da kowace dama.","Ask your Big Sister to confirm every opportunity.")],
+    [L("Karanta bukatun","Read the requirements"),L("Kowace dama tana da shekaru, wuri, matakin karatu da ranar ƙarshe (deadline). Ki rubuta: me nake da shi tuni, me ya rage min?","Every opportunity has an age, a location, a schooling level and a deadline. Write down: what do I already have, and what do I still need?"),L("Idan ranar ƙarshe 31 ga Maris ce, ki aika kafin ranar, ba a ranar ba.","If the deadline is 31 March, apply before that day, not on it.")],
+    [L("Gane damfarar tallafi","Spot scholarship scams"),L("Tallafi na gaskiya ba ya neman ki biya kuɗi don 'buɗe' shi, ba ya tambayar kalmar sirri ko OTP, kuma ba ya alƙawarin kuɗi ba tare da aiki ba.","Real scholarships never ask you to pay to 'unlock' them, never ask for your password or OTP, and never promise money for doing nothing."),L("Idan sun nemi kuɗi: tsaya, ki gaya wa Babbar 'Yar'uwarki.","If they ask for money: stop and tell your Big Sister.")]],
+   quiz:[[L("Wani tallafi ya ce ki biya ₦5,000 don 'sarrafa' tallafinki. Me za ki yi?","A scholarship asks you to pay ₦5,000 to 'process' it. What do you do?"),[L("Na biya nan da nan","Pay right away"),L("Na tsaya na tambayi Babbar 'Yar'uwata","Stop and ask my Big Sister"),L("Na tura wa ƙawayena","Forward it to friends")],1],
+    [L("Me za ki fara dubawa a kowace dama?","What do you check first in any opportunity?"),[L("Bukatu da ranar ƙarshe","Requirements and deadline"),L("Launin hoton","The picture colour"),L("Babu","Nothing")],0]],
+   task:L("Buɗe shafin Damammaki, nemo mafi dacewa da ke, ki rubuta abin da ya rage miki.","Open the Opportunities tab, find your top match and write down what you still need.")},
+  {id:"3d",t:L("Buɗe adireshin imel ɗina","Create my own email account"),s:L("Adireshi mai kyau da tsaro","A serious address and keeping it safe"),
+   cards:[[L("Me yasa kike bukatar imel?","Why you need email"),L("Neman tallafi, rajistar JAMB, kwasa-kwasan intanet da neman aiki duk suna bukatar adireshin imel. Shi ne adireshinki na yanar gizo.","Scholarship applications, JAMB registration, online courses and job applications all need an email address. It is your address online."),L("Ki buɗe shi tare da sanin iyayenki ko Babbar 'Yar'uwarki.","Create it with your parent or Big Sister knowing.")],
+    [L("Zaɓi adireshi mai mutunci","Choose a serious address"),L("Yi amfani da sunanki da lamba. Kar ki yi amfani da sunaye kamar 'sweetgirl' ko 'queenbae'. Masu ba da tallafi za su gani.","Use your name and a number. Avoid names like 'sweetgirl' or 'queenbae'. People giving scholarships will see it."),L("Mai kyau: amina.yusuf15@gmail.com","Good: amina.yusuf15@gmail.com")],
+    [L("Kare imel ɗinki","Keep it safe"),L("Yi kalmar sirri mai tsawo (kamar kalmomi uku tare). Sa lambar wayar iyaye da kika amince da su don dawo da asusu. Kar ki gaya wa kowa kalmar sirrinki. Idan kin yi amfani da wayar wani, ki fita (log out).","Make a long password (like three words together). Add a trusted parent's phone number for recovery. Never share your password. If you use someone else's phone, log out."),L("Gmail yana bukatar shekara 13 zuwa sama.","Gmail needs you to be 13 or older.")]],
+   quiz:[[L("Wane imel ne ya fi dacewa da neman tallafi?","Which email is best for applications?"),[L("amina.yusuf15@gmail.com","amina.yusuf15@gmail.com"),L("cutegal4life@gmail.com","cutegal4life@gmail.com"),L("x@gmail.com","x@gmail.com")],0],
+    [L("Kin duba imel a wayar ƙawarki. Me za ki yi a ƙarshe?","You checked email on a friend's phone. What do you do at the end?"),[L("Na bar shi a buɗe","Leave it open"),L("Na fita (log out)","Log out"),L("Na ba ta kalmar sirrina","Give her my password")],1]],
+   task:L("Tare da Babbar 'Yar'uwarki ko iyayenki, buɗe imel (ko duba wanda kike da shi) ki rubuta adireshin a littafinki. Kalmar sirri ta kasance sirri.","With your Big Sister or a parent, create an email (or check the one you have) and write the address in your notebook. Keep the password secret.")},
+  {id:"3e",t:L("Rubuta CV ɗina na farko","Write my first CV"),s:L("Shafi ɗaya da ke bayyana ke","One page that shows who you are"),
+   cards:[[L("Mene ne CV?","What is a CV?"),L("CV (curriculum vitae) shafi ɗaya ne da ke nuna ke wace ce: suna, imel, karatu, ƙwarewa, ayyukan da kike yi, da nasarori.","A CV (curriculum vitae) is one page that shows who you are: name, email, education, skills, activities and achievements."),L("Ana amfani da shi wajen neman tallafi, horo da aiki.","It is used for scholarships, trainings and jobs.")],
+    [L("Kina da abubuwa fiye da yadda kike tsammani","You have more than you think"),L("Ba ki taɓa aiki ba? Babu laifi. Sa makarantarki da ajinki, darussan da kika fi iyawa, ƙungiyoyin makaranta, kyaututtuka, Islamiyya, taimakon sana'ar iyali, ƙwarewa kamar ɗinki, da darussan G-O-B.","Never had a job? That's fine. Add your school and class, best subjects, school clubs, prizes, Islamiyya, helping in the family business, skills like sewing, and your G-O-B lessons."),L("Misali: 'Ina taimaka wa mahaifiyata wajen lissafin kasuwancinta' = ƙwarewar lissafi.","Example: 'I help my mother keep her business accounts' = a numbers skill.")],
+    [L("AI ta taimaka, ke ki duba","Let AI help, you check"),L("Gaya wa Kaira bayananki ki ce ta tsara miki CV mai sauƙi. Sannan ki duba kowane layi gaskiya ne. Kar ki sa abin da ba ki yi ba. Kar ki sa adireshin gida a intanet.","Tell Kaira your details and ask for a simple CV layout. Then check every line is true. Never add things you didn't do. Don't put your home address online."),L("CV mai gaskiya ya fi CV mai tsawo.","An honest CV beats a long one.")]],
+   quiz:[[L("Me ake sawa a CV?","What goes in a CV?"),[L("Karatu da ƙwarewa","Education and skills"),L("PIN na wayata","My phone PIN"),L("Kalmar sirri ta imel","My email password")],0],
+    [L("Za ki iya sa kyautar da ba ki ci ba?","Can you add a prize you didn't win?"),[L("Eh, babu mai sani","Yes, nobody will know"),L("A'a, sai gaskiya","No, only the truth")],1]],
+   task:L("Rubuta zanen farko na CV ɗinki tare da taimakon Kaira, a takarda ko a waya. Ki nuna wa Babbar 'Yar'uwarki.","Write the first draft of your CV with Kaira's help, on paper or on a phone. Show your Big Sister.")},
+  {id:"3f",t:L("Rubuta takardar nema mai kyau","Write a good application"),s:L("Bayanin kai tare da taimakon AI","A personal statement with AI's help"),
+   cards:[[L("Faɗi labarinki","Tell your story"),L("Bayanin kai (personal statement) yana amsa tambayoyi uku: Ke wace ce? Me kike so ki karanta ko ki yi? Me yasa, kuma me kika yi don shiryawa?","A personal statement answers three questions: Who are you? What do you want to study or do? Why, and what have you done to prepare?"),L("'Sunana Hauwa, 'yar SS2. Ina so in zama ma'aikaciyar jinya saboda...'","'My name is Hauwa, I'm in SS2. I want to become a nurse because...'")],
+    [L("AI koci ce, ba marubuciya ba","AI is a coach, not the writer"),L("Ki rubuta zanen farko da kanki. Sannan ki ce wa Kaira: 'Duba nahawuna, gaya min inda bai fito fili ba. Kar ki sake rubuta shi.' Masu karantawa suna son jin muryarki.","Write your own first draft. Then tell Kaira: 'Check my grammar and tell me what's unclear. Don't rewrite it.' Readers want to hear your voice."),L("Kwafar rubutun AI ba gaskiya ba ne, kuma ana iya gane shi.","Copying AI writing is dishonest, and people can tell.")],
+    [L("Duba kafin ki aika","Check before sending"),L("Shin kin cika iyakar kalmomi? Sunanki daidai ne? Kin amsa tambayar? Ranar ƙarshe ba ta wuce ba? Ki sa wani ya karanta.","Did you keep to the word limit? Is your name spelled right? Did you answer the question? Is the deadline still open? Ask someone to read it."),L("Ido biyu sun fi ɗaya.","Two pairs of eyes are better than one.")]],
+   quiz:[[L("Wace hanya ce mafi kyau ta amfani da AI wajen nema?","What is the best way to use AI for an application?"),[L("Na rubuta zanena sannan na nemi shawara","Write my draft, then ask for feedback"),L("AI ta rubuta komai na aika","Let AI write it all and send"),L("Na kwafi na wata","Copy someone else's")],0],
+    [L("Wane tambaya bayanin kai ke amsawa?","Which question does a personal statement answer?"),[L("Me yasa kike son wannan dama?","Why do you want this opportunity?"),L("Nawa ne kuɗin wayarki?","How much is your phone?")],0]],
+   task:L("Rubuta jumla 5: ni wace ce, me nake so in zama, da me yasa. Sannan ki nemi shawarar Kaira.","Write 5 sentences: who I am, what I want to become, and why. Then ask Kaira for feedback.")},
+  {id:"3g",t:L("Gwajin hira (interview)","Practise an interview"),s:L("Da Kaira, sannan da Babbar 'Yar'uwa","With Kaira, then a Big Sister"),
+   cards:[[L("Kafin hira","Before the interview"),L("Ki san ƙungiyar da kika nema, da dalilin da yasa kike so. Ki shirya amsoshi 3: 'Ba mu labarinki', 'Me yasa kike son wannan?', da 'Wata matsala da kika shawo kanta'. Ki yi ado mai tsabta, ki je da wuri.","Know the organisation and why you want it. Prepare 3 answers: 'Tell us about yourself', 'Why do you want this?' and 'A challenge you overcame'. Dress neatly and arrive early."),L("Ki rubuta amsoshinki a takarda ki karanta sau da yawa.","Write your answers on paper and read them many times.")],
+    [L("A lokacin hira","During the interview"),L("Ki gaishe su cikin ladabi, ki yi magana a fili. Babu laifi ki ɗan dakata ki yi tunani. Ki amsa da misali: abin da ya faru, me kika yi, sakamakon.","Greet politely and speak clearly. It's fine to pause and think. Answer with an example: what happened, what you did, the result."),L("Idan ba ki gane tambaya ba, ki ce: 'Don Allah ko za ka maimaita?'","If you don't understand a question, say: 'Please could you repeat that?'")],
+    [L("Gwada da Kaira","Practise with Kaira"),L("Ki ce wa Kaira: 'Ki yi min tambayoyin hira 3 na neman tallafi, ɗaya bayan ɗaya, sannan ki gaya min yadda zan inganta.' Bayan haka ki gwada fuska da fuska da Babbar 'Yar'uwarki.","Tell Kaira: 'Ask me 3 scholarship interview questions, one at a time, then tell me how to improve.' Then practise face to face with your Big Sister."),L("Yawan gwadawa yana kawar da tsoro.","Practice takes away fear.")]],
+   quiz:[[L("Wace amsa ce mai kyau ga 'Ba mu labarinki'?","Which is a good answer to 'Tell us about yourself'?"),[L("Suna, aji, abin da nake so, da burina","My name, class, what I love and my goal"),L("Shiru","Silence"),L("Lambar wayata","My phone number")],0],
+    [L("Ba ki gane tambaya ba. Me za ki yi?","You don't understand a question. What do you do?"),[L("Na yi tsammani kawai","Just guess"),L("Na roƙe su su maimaita cikin ladabi","Politely ask them to repeat"),L("Na tafi","Leave")],1]],
+   task:L("Gwada tambayoyin hira 3 da Kaira, sannan sau ɗaya da Babbar 'Yar'uwarki.","Practise 3 interview questions with Kaira, then once with your Big Sister.")},
+  {id:"3h",t:L("Samun kuɗi da ƙwarewar zamani","Earn with digital skills"),s:L("Zane, rubutu, sayarwa a intanet","Design, typing, selling online"),
+   cards:[[L("Ƙwarewar da mutane ke biya","Skills people pay for"),L("Rubuta takardu a waya ko kwamfuta, zanen talla (flyer) a waya da manhaja kamar Canva, ɗaukar hotunan kaya masu kyau, kula da shafin WhatsApp Business, da shigar da bayanai.","Typing documents, designing flyers on a phone with an app like Canva, taking good product photos, running a WhatsApp Business page, and data entry."),L("Mutane da yawa sun fara ƙanana daga gida.","Many people start small from home.")],
+    [L("Fara da abin da kika sani","Start with what you know"),L("Idan mahaifiyarki tana sayar da wani abu, ki yi mata talla ko jerin farashi. Ki fara yi wa iyali kyauta don ki koya, sannan ki fara karɓar ɗan kuɗi. Ki lissafa kuɗin data da bugawa.","If your mother sells something, make her a flyer or price list. Practise for free for family first, then start charging a small fee. Count your costs for data and printing."),L("Riba = abin da aka biya ki − kuɗin da kika kashe.","Profit = what you were paid − what you spent.")],
+    [L("Tsaro da gaskiya","Stay safe and honest"),L("Ki guji tsare-tsaren 'arziki cikin sauri' ko 'biya ki shiga'. Ki yi aiki da sanin iyayenki, kar ki je wurin abokin ciniki ke kaɗai, kuma ki rubuta duk abin da kika samu.","Avoid 'get rich quick' or 'pay to join' schemes. Work with your parents' knowledge, never meet a customer alone, and write down everything you earn."),L("Idan ya yi kyau fiye da gaskiya, damfara ce.","If it sounds too good to be true, it's a scam.")]],
+   quiz:[[L("'Biya ₦10,000 ki samu ₦100,000 a mako ɗaya.' Mene ne wannan?","'Pay ₦10,000 and earn ₦100,000 in one week.' What is this?"),[L("Dama mai kyau","A good opportunity"),L("Damfara ce","A scam"),L("Tallafin gwamnati","A government grant")],1],
+    [L("Wane aiki ne mai kyau na farko?","Which is a good first digital job?"),[L("Zanen talla don sana'ar iyali","Designing a flyer for a family business"),L("Biyan kuɗi don shiga wani shiri","Paying to join a scheme")],0]],
+   task:L("Zaɓi ƙwarewa ɗaya ki yi aikin gwaji guda: talla, shafin rubutu, ko hoton kaya.","Pick one digital skill and make one practice piece: a flyer, a typed page or a product photo.")},
+  {id:"3m",t:L("Matakin gaba a ICT","My next step in ICT"),s:L("Horo mai zurfi kusa da ke ko a intanet","Advanced training near you or online"),
+   cards:[[L("G-O-B farawa ne","G-O-B is the start"),L("Bayan abubuwan farko, akwai ƙwarewa masu zurfi: gyaran kwamfuta, nazarin bayanai (data), zane (design), rubuta code, da tsaron intanet (cybersecurity). Akwai horo kyauta ko mai rahusa a Kaduna da kuma a intanet.","After the basics there are deeper skills: computer repair, data analysis, design, coding and cybersecurity. There is free or low-cost training in Kaduna and online."),L("Misali: Jihar Kaduna tana da cibiyar koyon sana'o'i kyauta mai harabobi a Rigachikun, Soba da Samaru Kataf, inda ake koyar da gyaran kwamfuta.","Example: Kaduna State has a free vocational institute with campuses at Rigachikun, Soba and Samaru Kataf that teaches computer repairs.")],
+    [L("Hanya ga kowace rayuwa","A path for every life"),L("Kina makaranta: kwasa-kwasan intanet kyauta da kike yi a lokacinki, tare da sanin iyayenki. Kin gama makaranta (16+): horon fasaha kyauta na 'yan mata da shirye-shiryen ƙasa. Kina 18+ kina gida ko kin yi aure: makarantar intanet ta gwamnati kyauta da NIN, ko Jami'ar Karatu daga Gida (National Open University) mai cibiya a Kaduna.","Still in school: free self-paced online courses with your parents' knowledge. Finished school (16+): free tech bootcamps for young women and national programmes. 18+ at home or married: a free government online academy with your NIN, or the National Open University, which has a study centre in Kaduna."),L("Kin yi aure a 18? Har yanzu za ki iya koyo daga gida a waya, a lokacinki.","Married at 18? You can still learn from home on a phone, in your own time.")],
+    [L("Nema cikin tsaro","Apply safely"),L("Babbar 'Yar'uwarki tana da jerin da aka tantance, da shafukan hukuma da kwanakin ƙarshe. Ki duba shekaru, ranar ƙarshe da ainihin kuɗi. Kar ki taɓa biyan kuɗi don 'tabbatar' da kujera kyauta. Yi amfani da imel, CV da bayanin kai da kika rubuta a darussan baya.","Your Big Sister has the checked list, with official websites and deadlines. Check the age, the deadline and the real cost. Never pay to 'secure' a free place. Use the email, CV and personal statement you made in earlier lessons."),L("Tambayi Babbar 'Yar'uwarki: 'Wane shiri ne a jerin da aka tantance ya dace da ni?'","Ask your Big Sister: 'Which programme on the checked list fits me?'")]],
+   quiz:[[L("Aisha za ta yi aure bayan SS3, amma tana son kwamfuta. Me za ta iya yi?","Aisha will marry after SS3, but she loves computers. What can she do?"),[L("Ta ci gaba da koyo daga gida a intanet","Keep learning from home online"),L("Ta daina har abada","Stop forever"),L("Babu abin da za ta iya","Nothing")],0],
+    [L("Shiri 'kyauta' ya ce ki biya ₦15,000 don tabbatar da kujerarki. Me za ki yi?","A 'free' programme asks for ₦15,000 to secure your place. What do you do?"),[L("Na biya da sauri","Pay quickly"),L("Na tsaya na tambayi Babbar 'Yar'uwata","Stop and ask my Big Sister")],1]],
+   task:L("Tare da Babbar 'Yar'uwarki, zaɓi shirin ICT mai zurfi ɗaya daga jerin da aka tantance, ki rubuta bukatunsa, ki tsara ranar da za ki nema.","With your Big Sister, pick one advanced ICT programme from the checked list, write down its requirements, and plan when you'll apply.")},
+  {id:"3i",t:L("Aikin burina da ranar nunawa","My dream project and showcase"),s:L("Talla ko gajeren bidiyo game da burina","A flyer or short video about my dream"),
+   cards:[[L("Nuna abin da kika iya","Show what you can do"),L("Yi ƙaramin aiki game da burinki: talla, fosta, ko bidiyo na minti ɗaya: 'Burina shi ne in zama... saboda...'","Make a small project about your dream: a flyer, a poster or a one-minute video: 'My dream is to become... because...'"),L("Yi amfani da duk abin da kika koya a Mataki na 1 zuwa 3.","Use everything you learned in Levels 1 to 3.")],
+    [L("Tsara shi da Kaira","Plan it with Kaira"),L("Tambayi Kaira ta taimaka miki ki tsara saƙo, hotuna da kalmomi. Ki rubuta kalmomin da kanki, Kaira ta duba. Kar ki yi amfani da hoton wani ba tare da izininsa ba.","Ask Kaira to help you plan the message, pictures and words. Write the words yourself and let Kaira check them. Don't use anyone's photo without their permission."),L("'Ki taimaka min in tsara bidiyo na minti 1 game da burina na zama likita.'","'Help me plan a 1-minute video about my dream of becoming a doctor.'")],
+    [L("Ranar nunawa","Showcase day"),L("A makon ƙarshe, za ki nuna aikinki ga da'irarki da iyaye, ki karɓi takardar shaida, kuma ki nemi dama ɗaya ta gaske tare da taimakon Babbar 'Yar'uwarki.","In the final week, you show your project to your circle and parents, receive a certificate, and apply to one real opportunity with your Big Sister's help."),L("Wannan ne farkon gadar ki zuwa makoma!","This is the start of your bridge to the future!")]],
+   quiz:[[L("Kafin ki yi amfani da hoton ƙawarki, me za ki yi?","Before using a photo of your friend, what do you do?"),[L("Na nemi izininta","Ask her permission"),L("Na sa kawai","Just use it")],0],
+    [L("Me kuma za ki yi a ranar nunawa?","What else do you do on showcase day?"),[L("Na nemi dama ɗaya ta gaske","Apply to one real opportunity"),L("Na goge CV ɗina","Delete my CV")],0]],
+   task:L("Yi aikin burinki ki nuna shi a da'irarki.","Make your dream project and share it in your circle.")}
+ ]},
+ {n:4,name:L("Babbar 'Yar'uwa","Big Sister"),sub:L("Ki jagoranci da'irarki","Lead your own circle"),lessons:[]}
+];
+
+const ALL=LEVELS.flatMap(l=>l.lessons);
+const AB={
+ ha:{about:"Game da mu",quote:"Wayar da kai na buɗe ƙofa. G-O-B na tabbatar ta wuce ta cikinta.",pTitle:"Matsalar",pBody:"Wayar da kai a makaranta na tayar da sha'awar 'yan mata ga fasaha, sannan ya ƙare. A arewacin Kaduna, 'yan mata masu shekaru 13 zuwa 20, na makaranta da waɗanda ba sa makaranta, na fuskantar matsaloli huɗu da ke hana su ci gaba.",
+  s1:"yaran da ba sa makaranta da Jihar Kaduna ta ƙidaya (Yuli 2026)",s2:"yaran da ba sa makaranta a Najeriya (UNICEF)",
+  gaps:["Ƙarancin sanin damammaki: babu wuri ɗaya da za a ga tallafin karatu da horon ICT","Ruɗani kan hanya: ba su san wace dama ta dace da su ko me za su koya na gaba ba","Tsadar kuɗi: cibiyoyin ICT masu zaman kansu suna da tsada","Babu bibiya: babu mai dawowa bayan wayar da kai, kuma mata abin koyi a fasaha ba su da yawa"],
+  sTitle:"Mafita: G-O-B",sBody:"G-O-B na taimaka wa 'yan mata 'yan makaranta a Kaduna su nemo damammaki na gaske kuma su nema, ta hanyar da'irori na kowane mako da Manyan 'Yan'uwa mata ke jagoranta, tare da Kaira, abokiyar karatu ta AI mai jin Hausa. Manyan 'Yan'uwa mata matasa mata ne (18-24) daga unguwa da ke ba 'yan mata jagoranci. Kaira na nuna wa kowace yarinya tallafi da horon da suka dace da ita, kuma ta mayar da abin da ya rage mata darasinta na gaba.",
+  parts:[["Da'irori na mako-mako","Ƙananan ƙungiyoyi a makaranta kowane mako"],["Manyan 'Yan'uwa mata","Matasa mata 18-24 da ke jagoranci"],["Hausa da farko","Da Turanci idan ana so"],["Bibiya ta WhatsApp","Saƙon murya da ayyukan yau"],["Kaira, abokiyar karatu ta AI","Darussa, gwaji da amsoshi"],["Damammaki na gaske","Kaira na nuna waɗanda suka dace da ita, da abin da ya rage"],["Kujerun horo da aka ɗauki nauyi","Cibiyoyin ICT abokan hulɗa na horar da waɗanda suka shirya"]],
+  ladT:"Matakan koyo",lad:["Shigowa ta farko","Tushen waya da intanet","AI a rayuwar yau da kullum","Ƙirƙira da samun kuɗi · Koyo da jagoranci","Zama Babbar 'Yar'uwa"],ladN:"Waɗanda suka gama suna zama Manyan 'Yan'uwa mata, don haka shirin yana girma da kansa.",
+  aTitle:"Wa muke yi wa?",aud:[["'Yan mata na SS3","16-19","Gwajin farko a nan: muna tare da kowace yarinya har wata 12 yayin da take barin makaranta"],["Waɗanda ba sa makaranta","16-20","Daga baya, bayan gwajin makaranta"],["Manyan 'Yan'uwa mata","18-24","Shugabannin da'irori"]],sec:"Hakanan: iyaye da shugabannin al'umma, waɗanda ke ba da izini da goyon baya.",
+  scale:"An gina shi don ya yaɗu bayan Kaduna, har ma bayan Najeriya.",pilot:"Gwaji na farko: 'yan mata 20 na SS3 a GGSS Maimuna Gwarzo, Ungwan Sanusi, Kaduna, daga Fabrairu 2027 zuwa Fabrairu 2028. Kowane sabon ajin SS3 zai fara sabon rukuni. Abokan hulɗa: makarantu, mata a fasaha da ƙungiyoyi, da cibiyoyin ICT.",cta1:"Gwada darasi",cta3:"Ga damammakina",cta2:"Duba allon Babbar 'Yar'uwa"},
+ en:{about:"About us",quote:"Outreach opens the door. G-O-B makes sure she walks through it.",pTitle:"The problem",pBody:"School outreach sparks girls' interest in technology, and then it ends. In northern Kaduna, girls aged 13 to 20, in school and out of school, face four barriers that stop them going further.",
+  s1:"out-of-school children mapped by Kaduna State (July 2026)",s2:"out-of-school children in Nigeria (UNICEF)",
+  gaps:["Limited opportunity awareness: no single place to find scholarships and ICT training","Pathway confusion: girls don't know which opportunities fit them or what to learn next","Cost: private ICT centres are too expensive","Follow-up vacuum: no follow-up after outreach and few female tech role models"],
+  sTitle:"The solution: G-O-B",sBody:"G-O-B helps schoolgirls in Kaduna find and apply for real opportunities, through weekly circles led by Big Sisters and an AI buddy, Kaira, that speaks Hausa. Big Sisters are young women from the community (18 to 24) who mentor the girls. Kaira shows each girl the scholarships and trainings that fit her, and turns whatever she is missing into her next lesson.",
+  parts:[["Weekly circles","Small groups that meet at school every week"],["Big Sisters","Young women 18-24 who lead"],["Hausa first","English when wanted"],["WhatsApp follow-up","Voice notes and daily tasks"],["Kaira, the AI study buddy","Lessons, quizzes and answers"],["Real opportunities","Kaira shows which ones fit her, and what is missing"],["Sponsored training seats","Partner ICT centres train the girls who are ready"]],
+  ladT:"Step-by-step lessons",lad:["First touch","Digital basics","Everyday AI","Make & earn · Learn & lead","Become a Big Sister"],ladN:"Graduates become Big Sisters, so the program grows itself.",
+  aTitle:"Who it's for",aud:[["SS3 girls in school","16-19","The pilot starts here: we walk with each girl for 12 months as she leaves school"],["Out-of-school girls","16-20","Next, once the school pilot works"],["Big Sisters","18-24","Circle leaders"]],sec:"Also: parents and community leaders, who give permission and support.",
+  scale:"Built to scale beyond Kaduna and beyond Nigeria.",pilot:"Pilot: 20 SS3 girls at GGSS Maimuna Gwarzo, Ungwan Sanusi, Kaduna, February 2027 to February 2028. Each new SS3 class starts a new group. Partners: secondary schools, women in tech and NGOs, and ICT centres.",cta1:"Try a lesson",cta3:"See my matches",cta2:"See the Big Sister dashboard"}
+};
+for(const l of ["ha","en"])Object.assign(T[l],AB[l]);
+function renderAbout(){
+ const a=AB[S.lang];
+ $("v-about").innerHTML=`<p class="quote">${esc(a.quote)}</p><h2 class="sec2" style="margin-top:0;font-size:30px">${esc(a.pTitle)}</h2><p>${esc(a.pBody)}</p>
+ <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>187,719</b><span>${esc(a.s1)}</span></div><div class="stat"><b>10.2M</b><span>${esc(a.s2)}</span></div></div>
+ ${a.gaps.map(g=>`<div class="step" style="margin-bottom:6px"><span class="flag">✕</span><span>${esc(g)}</span></div>`).join("")}
+ <h2 class="sec2" style="font-size:30px">${esc(a.sTitle)}</h2><p>${esc(a.sBody)}</p>
+ ${a.parts.map(([h,s])=>`<div class="step" style="margin-bottom:6px"><span style="color:#1c9a6c;font-weight:800">✓</span><div><b>${esc(h)}</b><small style="display:block;color:var(--mute)">${esc(s)}</small></div></div>`).join("")}
+ <h3 class="sec2">${esc(a.ladT)}</h3><div class="ladder">${a.lad.map((s,i)=>`<div class="step"><div class="badge">${i}</div><b>${esc(s)}</b></div>`).join("")}</div><p class="note">${esc(a.ladN)}</p>
+ <h2 class="sec2" style="font-size:30px">${esc(a.aTitle)}</h2>
+ ${a.aud.map(([n,age,d])=>`<div class="g" style="cursor:default"><div class="av">${esc(age.split("-")[0])}</div><div><b>${esc(n)} · ${esc(age)}</b><small>${esc(d)}</small></div></div>`).join("")}
+ <p>${esc(a.sec)}</p><div class="banner">📍 ${esc(a.pilot)}</div><div class="banner">🌍 ${esc(a.scale)}</div>
+ <div class="row"><button class="pri" data-a="goLearn">${esc(a.cta1)}</button><button class="pri" data-a="goMatch">${esc(a.cta3)}</button></div><div class="row"><button class="sec" data-a="goSis" style="flex:1">${esc(a.cta2)}</button></div>
+ <p class="note">${S.lang==="ha"?"Muryar darussan Hausa":"Hausa lesson voice"}: Murya, Adamu Danjuma Abubakar (CC BY-NC-SA 4.0)</p>
+ <p class="note">${S.lang==="ha"?"Hotunan darussa":"Lesson pictures"}: Fluent Emoji, Microsoft (MIT); Simple Icons (CC0). ${S.lang==="ha"?"Hoton madannai":"Keyboard photo"}: <a href="https://www.flickr.com/photos/rosenfeldmedia/3261620660" style="color:inherit">Rosenfeld Media</a>, ${S.lang==="ha"?"hoton linzami":"mouse photo"}: <a href="https://www.flickr.com/photos/free-stock/4817557344" style="color:inherit">Emilian Robert Vicol</a> (<a href="https://creativecommons.org/licenses/by/2.0/" style="color:inherit">CC BY 2.0</a>, ${S.lang==="ha"?"an yanke an gyara":"cropped and edited"}). ${S.lang==="ha"?"Alamun manhajoji na kamfanoninsu ne; ba abokan G-O-B ba ne.":"App logos belong to their companies, which are not partners of G-O-B."}</p>`;
+}
+
+/* ---------- AI Opportunity Match ---------- */
+const MT={
+ ha:{matchN:"Damammaki",mHi:"Damammakin da suka dace da ke",mSub:"Faɗa mana kaɗan game da ke. Za mu nuna miki damammaki, dalilin da suka dace, da abin da ya rage miki. Kowane gibi darasinki ne na gaba.",
+  age:"Shekarunki",a13:"13-15",a16:"16-17",a18:"18-20",stage:"Karatunki",jss:"Ƙaramar sakandare (JSS)",ss:"Babbar sakandare (SS1-SS3)",out:"Ba na makaranta yanzu",fin:"Na gama sakandare",
+  int:"Me kike so ki koya?",ai:"AI",code:"Rubuta code",design:"Zane da hotuna",biz:"Sana'a ta intanet",place:"Ina kike zaune?",kd:"Jihar Kaduna",oth:"Wata jiha",
+  find:"Nemo damammakina",edit:"Canja bayanaina",fits:"Ya dace saboda",needs:"Abin da ya rage",close:"Cike gibin",plan:"Tsari daga Kaira",askOpp:"Tambayi Kaira yadda zan shirya",ready:"A shirye kike! Ki gaya wa Babbar 'Yar'uwarki don ta taimaka miki ki nema.",
+  sampleOpp:"Misalan damammaki ne don nuni. Masu kula za su saka na gaske da aka tabbatar.",honest:"Ba mu taɓa ƙirƙirar tallafi ba. Kowane abin da ya rage an faɗa a fili.",
+  privM:"Ba ma tambayar suna, makaranta ko lambar waya.",l3soon:"Mataki na 3 zai zo a da'irarki nan ba da jimawa ba.",top:"Mafi dacewa",
+  rLoc:"Kina Jihar Kaduna",gLoc:"Don 'yan matan Jihar Kaduna ne kawai",rAge:"Shekarunki sun dace",gAge:"Sai 'yar shekara {n} zuwa sama",rSt:"Matakin karatunki ya dace",gSt:"Don: {l}",
+  rLv:"Kin gama Mataki na {n}: {l}",gLv:"Gama Mataki na {n}: {l}",rInt:"Ya dace da sha'awarki: {l}",gInt:"Ya fi dacewa da sha'awar: {l}",gPy:"Python matsakaici (Mataki na 3)",
+  noProf:"Ba ta cika bayananta na damammaki ba tukuna"},
+ en:{matchN:"Matches",mHi:"Opportunities that fit you",mSub:"Tell us a little about you. We'll show opportunities, why they fit, and what you still need. Every gap becomes your next lesson.",
+  age:"Your age",a13:"13-15",a16:"16-17",a18:"18-20",stage:"Your schooling",jss:"Junior secondary (JSS)",ss:"Senior secondary (SS1-SS3)",out:"Not in school now",fin:"Finished secondary",
+  int:"What do you want to learn?",ai:"AI",code:"Coding",design:"Design",biz:"Selling online",place:"Where do you live?",kd:"Kaduna State",oth:"Another state",
+  find:"Find my matches",edit:"Edit my details",fits:"Why it fits",needs:"What you still need",close:"Close this gap",plan:"Plan from Kaira",askOpp:"Ask Kaira how to prepare",ready:"You're ready! Tell your Big Sister so she can help you apply.",
+  sampleOpp:"These are sample listings for the demo. Coordinators will add real, verified opportunities.",honest:"We never invent awards. Every missing requirement is shown honestly.",
+  privM:"We never ask for your name, school or phone number.",l3soon:"Level 3 is coming to your circle soon.",top:"Top match",
+  rLoc:"You live in Kaduna State",gLoc:"Only for girls in Kaduna State",rAge:"Your age fits",gAge:"Must be {n} or older",rSt:"Your schooling level fits",gSt:"For: {l}",
+  rLv:"You finished Level {n}: {l}",gLv:"Finish Level {n}: {l}",rInt:"Matches your interest: {l}",gInt:"Best for an interest in: {l}",gPy:"Intermediate Python (Level 3)",
+  noProf:"Hasn't filled in her match details yet"}
+};
+for(const l of ["ha","en"])Object.assign(T[l],MT[l]);
+const OPPS=[
+ {id:"o1",t:L("Tallafin koyon kwamfuta na farko","Beginner ICT scholarship"),d:L("Kujerar koyo kyauta a cibiyar ICT ta unguwa, wata 3.","A free seat at a local ICT centre for 3 months."),r:[{k:"loc"},{k:"age",n:13},{k:"stage",v:["jss","ss","out","fin"]},{k:"lvl",n:1}]},
+ {id:"o2",t:L("Horon AI na 'yan mata","Girls in AI training"),d:L("Horo na ƙarshen mako, mako 6, a kan amfani da AI wajen warware matsaloli.","A 6-week weekend course on using AI to solve real problems."),r:[{k:"loc"},{k:"age",n:13},{k:"stage",v:["ss","out","fin"]},{k:"lvl",n:2},{k:"int",v:["ai"]}]},
+ {id:"o3",t:L("Koyon code na farko","Coding for beginners"),d:L("Kwas ɗin intanet kyauta: Scratch sannan Python na farko.","A free online course: Scratch, then first steps in Python."),r:[{k:"age",n:13},{k:"lvl",n:2},{k:"int",v:["code","ai"]}]},
+ {id:"o4",t:L("Sana'a ta intanet ga matasa mata","Online business for young women"),d:L("Koyon tallata kaya a WhatsApp da Instagram, da lissafin riba.","Learn to sell on WhatsApp and Instagram, and to count profit."),r:[{k:"age",n:16},{k:"lvl",n:1},{k:"int",v:["biz","design"]}]},
+ {id:"o5",t:L("Tallafin komawa makaranta","Back-to-school support"),d:L("Taimako wajen sake rajista da kuɗin jarrabawa.","Help with re-registration and exam fees."),r:[{k:"loc"},{k:"stage",v:["out"]},{k:"lvl",n:1}]},
+ {id:"o6",t:L("Kimiyyar bayanai (mataki na gaba)","Advanced data science"),d:L("Horo mai zurfi kan bayanai da AI ga waɗanda suka iya Python.","In-depth data and AI training for girls who already know Python."),r:[{k:"age",n:16},{k:"stage",v:["ss","fin"]},{k:"lvl",n:2},{k:"int",v:["ai","code"]},{k:"py"}]},
+ {id:"o8",t:L("Horon ICT mai zurfi bayan makaranta","Advanced ICT training after school"),d:L("Horon fasaha kyauta ga 'yan mata 16+ (data, design, code, cybersecurity). Babbar 'Yar'uwa tana duba kwanaki a jerin da aka tantance.","Free tech training for young women 16+ (data, design, coding, cybersecurity). Your Big Sister checks dates on the checked list."),r:[{k:"age",n:16},{k:"stage",v:["ss","out","fin"]},{k:"lvl",n:2},{k:"int",v:["code","ai","design"]}]},
+ {id:"o7",t:L("Zama Babbar 'Yar'uwa","Become a Big Sister"),d:L("Ki jagoranci da'irar G-O-B a unguwarku, tare da horo da ɗan alawus.","Lead a G-O-B circle in your area, with training and a small stipend."),r:[{k:"age",n:18},{k:"lvl",n:1},{k:"lvl",n:2}]}
+];
+const W={loc:2,age:2,stage:2,lvl:3,int:1,py:3};
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+function checkReq(q,pf,who){
+ if(q.k==="loc")return [pf.place==="kd",t("rLoc"),t("gLoc")];
+ if(q.k==="age")return [+pf.age>=q.n,t("rAge"),fill(t("gAge"),{n:q.n})];
+ if(q.k==="stage")return [q.v.includes(pf.stage),t("rSt"),fill(t("gSt"),{l:q.v.map(t).join(", ")})];
+ if(q.k==="lvl"){const lv=LEVELS[q.n-1],nm=tx(lv.name);return [!!(lv.lessons.length&&lv.lessons.every(x=>who.done?.[x.id])),fill(t("rLv"),{n:q.n,l:nm}),fill(t("gLv"),{n:q.n,l:nm}),"lvl"]}
+ if(q.k==="int")return [q.v.includes(pf.int),fill(t("rInt"),{l:t(pf.int)}),fill(t("gInt"),{l:q.v.map(t).join(", ")})];
+ if(q.k==="py")return [false,"",t("gPy"),"py"];
+}
+function scoreOpp(o,pf,who=P()){let got=0,tot=0;const ok=[],gap=[];for(const q of o.r){const [m,a,b,fix]=checkReq(q,pf,who);tot+=W[q.k];if(m){got+=W[q.k];ok.push(a)}else gap.push([b,fix,q.n])}return {o,pct:Math.round(got/tot*100),ok,gap}}
+const matchesFor=(pf,who=P())=>OPPS.map(o=>scoreOpp(o,pf,who)).sort((a,b)=>b.pct-a.pct);
+let editProf=false;
+function renderMatch(){
+ const pf=P().prof;
+ const seg=(name,opts,val)=>`<div class="seg">${opts.map(o=>`<label><input type="radio" name="${name}" value="${o}" ${val===o?"checked":""} required>${esc(t(name==="age"?"a"+o:o))}</label>`).join("")}</div>`;
+ let html=whoBar()+`<h2 class="sec2" style="margin-top:0;font-size:28px">${esc(t("mHi"))}</h2><p>${esc(t("mSub"))}</p>`;
+ if(!pf||editProf){
+  html+=`<form class="panel fl" id="profF"><b>${esc(t("age"))}</b>${seg("age",["13","16","18"],pf?.age)}<b>${esc(t("stage"))}</b>${seg("stage",["jss","ss","out","fin"],pf?.stage)}<b>${esc(t("int"))}</b>${seg("int",["ai","code","design","biz"],pf?.int)}<b>${esc(t("place"))}</b>${seg("place",["kd","oth"],pf?.place||"kd")}<p class="note" style="margin:0">${esc(t("privM"))}</p><button class="pri">${esc(t("find"))}</button></form>`;
+ }else{
+  html+=`<div class="banner">ℹ️ ${esc(t("sampleOpp"))} ${esc(t("honest"))}</div>`;
+  html+=matchesFor(pf).map((m,i)=>{const c=m.pct>=80?"#1c9a6c":m.pct>=50?"var(--sun)":"var(--coral)";
+   return `<div class="opp ${i===0?"best":""}"><div class="oh"><div class="ring" style="--p:${m.pct};--c:${c}"><b>${m.pct}%</b></div><div>${i===0?`<small style="color:var(--teal);font-weight:800">★ ${esc(t("top"))}</small>`:""}<h3>${esc(tx(m.o.t))}</h3><small>${esc(tx(m.o.d))}</small></div></div>
+   ${m.ok.length?`<p class="olbl">${esc(t("fits"))}</p>${m.ok.map(x=>`<div class="rq"><span style="color:#1c9a6c;font-weight:800">✓</span><span>${esc(x)}</span></div>`).join("")}`:""}
+   ${m.gap.length?`<p class="olbl">${esc(t("needs"))}</p>${m.gap.map(([x,fix,n])=>`<div class="rq"><span class="flag">✕</span><span class="gap">${esc(x)}</span>${fix==="lvl"?`<button class="sec" data-a="gapLvl" data-n="${n}">📘 ${esc(t("close"))}</button>`:fix==="py"?`<button class="sec" data-a="gapPy" data-o="${m.o.id}">💬 ${esc(t("plan"))}</button>`:""}</div>`).join("")}`:`<p class="banner" style="margin:10px 0 0">🎉 ${esc(t("ready"))}</p>`}
+   <div class="row"><button class="sec" data-a="askOpp" data-o="${m.o.id}" style="flex:1">💬 ${esc(t("askOpp"))}</button></div></div>`}).join("");
+  html+=`<div class="row"><button class="sec" data-a="editProf" style="flex:1">${esc(t("edit"))}</button></div>`;
+ }
+ $("v-match").innerHTML=html;
+}
+
+const KEY="kaira.v1";
+const firstVisit=(()=>{try{return !localStorage.getItem("kaira.v1")}catch(e){return false}})();
+let S={lang:"ha",done:{},tasks:{},days:[],unlock:false,role:"girl",active:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=k=>T[S.lang][k];
+const tx=o=>o[S.lang];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};
+const dayDiff=(a,b)=>Math.round((new Date(b+"T00:00")-new Date(a+"T00:00"))/864e5);
+const rid=()=>Math.random().toString(36).slice(2,10);
+function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,1800)}
+
+/* ---------- circle data: live (db) or sample ---------- */
+const SAMPLE_G=[["Aisha","spark","in",8,2],["Fatima","rise","out",6,3],["Zainab","spark","in",5,1],["Hauwa","rise","out",2,20],["Maryam","spark","in",4,4],["Hadiza","rise","out",0,null],["Khadija","spark","in",3,16],["Rukayya","rise","out",7,1]];
+let girls=SAMPLE_G.map(([name,cohort,school,n,last],i)=>({id:"s"+i,name,cohort,school,area:"",joined:ago(30),done:Object.fromEntries(ALL.slice(0,n).map(x=>[x.id,true])),tasks:Object.fromEntries(ALL.slice(0,Math.max(0,n-1)).map(x=>[x.id,ago(last||1)])),days:[],last:last==null?"":ago(last)}));
+let sessions=[0,7,14,21].map((d,i)=>({id:"x"+i,date:ago(d),lesson:ALL[3-i].id,present:girls.filter((g,j)=>!(d<14&&(j===3||j===6))&&!(j===5&&d<21)).map(g=>g.id)}));
+let live=false,loading=true,db=null;
+const plain=o=>JSON.parse(JSON.stringify(o));
+async function put(col,obj){
+ if(live){try{await db.doc(col+"/"+obj.id).set(plain(obj))}catch(e){toast(S.lang==="ha"?"Ba a iya adanawa ba":"Couldn't save")}}
+ else{const arr=col==="girls"?girls:sessions;const i=arr.findIndex(x=>x.id===obj.id);if(i<0)arr.push(obj);else arr[i]=obj;renderAll()}
+}
+async function del(col,id){
+ if(live){try{await db.doc(col+"/"+id).delete()}catch(e){}}
+ else{if(col==="girls")girls=girls.filter(g=>g.id!==id);else sessions=sessions.filter(s=>s.id!==id);renderAll()}
+}
+const sortedS=()=>[...sessions].sort((a,b)=>a.date<b.date?1:-1);
+function why(g){
+ const ss=sortedS();
+ if(ss.length>=2&&g.joined<=ss[1].date&&!ss[0].present.includes(g.id)&&!ss[1].present.includes(g.id))return t("missed");
+ if(!Object.keys(g.done||{}).length)return t("notStarted");
+ if(g.last&&dayDiff(g.last,today())>14)return t("idle");
+ return "";
+}
+const attOf=g=>{const ss=sessions.filter(s=>s.date>=g.joined);return [ss.filter(s=>s.present.includes(g.id)).length,ss.length]};
+
+/* ---------- personal progress (own phone or a chosen girl) ---------- */
+let dbDoc=null,writing=false,pending=false;
+const activeGirl=()=>S.active?girls.find(g=>g.id===S.active):null;
+const P=()=>activeGirl()||S;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+async function push(){if(!dbDoc)return;if(writing){pending=true;return}writing=true;try{await dbDoc.set(plain(S))}catch(e){}writing=false;if(pending){pending=false;push()}}
+function changeP(fn){
+ const g=activeGirl();
+ if(g){const c={...g,done:{...(g.done||{})},tasks:{...(g.tasks||{})},days:[...(g.days||[])]};fn(c);put("girls",c)}
+ else{fn(S);save()}
+}
+const pts=()=>Object.keys(P().done||{}).length*10+Object.keys(P().tasks||{}).length*5;
+const lvlDone=l=>l.lessons.length&&l.lessons.every(x=>P().done?.[x.id]);
+const open=i=>S.unlock||i===0||lvlDone(LEVELS[i-1]);
+function nextLesson(){for(let i=0;i<LEVELS.length;i++){if(!open(i))break;const x=LEVELS[i].lessons.find(x=>!P().done?.[x.id]);if(x)return x}return null}
+
+/* ---------- render: chrome ---------- */
+const ICON={about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',learn:'<path d="M3 6l9-3 9 3-9 3-9-3Z"/><path d="M7 8v5c0 2 2.5 3 5 3s5-1 5-3V8"/>',ask:'<path d="M4 5h16v11H9l-5 4Z"/>',progress:'<path d="M4 20V14M10 20V9M16 20V4M22 20H2"/>',circle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',girls:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/>',sessions:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/>',match:'<path d="M2 17h20M5 17V9M19 17V9M5 9q7 6 14 0M9 17v-4M15 17v-4M12 17v-3"/>'};
+const VIEWS={girl:[["about","about"],["learn","learn"],["match","matchN"],["ask","ask"],["progress","prog"]],sister:[["about","about"],["circle","circle"],["girls","girls"],["sessions","sessions"]]};
+function renderChrome(){
+ document.documentElement.lang=S.lang;
+ $("lHa").setAttribute("aria-pressed",S.lang==="ha");$("lEn").setAttribute("aria-pressed",S.lang==="en");
+ $("rGirl").setAttribute("aria-pressed",S.role==="girl");$("rSis").setAttribute("aria-pressed",S.role==="sister");
+ $("iam").textContent=t("iam");$("rGirl").textContent=t("girl");$("rSis").textContent=t("sister");
+ $("tag").textContent=t("tag");
+ if(S.role==="girl"){const g=activeGirl();$("hTitle").textContent=g?(S.lang==="ha"?"Sannu "+g.name+"!":"Hello "+g.name+"!"):t("hi");$("hSub").textContent=t("sub");$("hGo").textContent=Object.keys(P().done||{}).length?t("cont"):t("start")}
+ else{$("hTitle").textContent=t("sHi");$("hSub").textContent=t("sSub");$("hGo").textContent=t("sGo")}
+ $("nav").style.setProperty("--n",VIEWS[S.role].length);
+ $("nav").innerHTML=VIEWS[S.role].map(([v,k])=>`<a href="#${v}" data-v="${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICON[v]}</svg><span>${esc(t(k))}</span></a>`).join("");
+ $("askI").placeholder=t("ph");$("askB").textContent=t("send");$("askNote").textContent=t("note");
+ $("micL").textContent=listening?t("micOn"):t("micOff");$("spkL").textContent=t("spkAll");$("spk").checked=S.speakAll!==false;
+ $("chips").innerHTML=t("chips").map(c=>`<button type="button">${esc(c)}</button>`).join("");
+}
+function whoBar(){
+ if(!girls.length||(!live&&!S.active&&loading))return "";
+ return `<div class="who"><label for="who">${t("learning")}</label><select id="who"><option value="">${esc(t("me"))}</option>${girls.map(g=>`<option value="${esc(g.id)}" ${g.id===S.active?"selected":""}>${esc(g.name)}</option>`).join("")}</select></div>`;
+}
+function renderLearn(){
+ const D=P().done||{};
+ $("v-learn").innerHTML=whoBar()+LEVELS.map((l,i)=>{
+  const ok=open(i),n=l.lessons.filter(x=>D[x.id]).length,tot=l.lessons.length;
+  return `<div class="lvl ${ok?"":"locked"}"><div class="lvlh"><div class="badge">${l.n}</div><div style="flex:1"><h3>${esc(tx(l.name))}</h3><small>${t("level")} ${l.n} · ${esc(tx(l.sub))}${tot?` · ${n}/${tot} ${t("lessons")}`:""}</small>${tot?`<div class="bar"><i style="width:${n/tot*100}%"></i></div>`:""}</div></div>
+  ${tot?l.lessons.map((x,j)=>`<button class="ls ${D[x.id]?"done":""}" data-id="${x.id}" ${ok?"":"disabled"}><div><b>${esc(tx(x.t))}</b><span>${esc(tx(x.s))}</span></div><div class="st">${D[x.id]?"✓":j+1}</div></button>`).join(""):`<div class="soon">${t("soon")}</div>`}
+  ${!ok&&tot?`<div class="soon">🔒 ${t("locked")}</div>`:""}</div>`}).join("");
+}
+function renderProg(){
+ const p=P(),D=p.done||{},nd=Object.keys(D).length;
+ const tk=ALL.filter(x=>p.tasks?.[x.id]);
+ $("v-progress").innerHTML=whoBar()+`<div class="stats"><div class="stat"><b>${pts()}</b><span>${t("pts")}</span></div><div class="stat"><b>${nd}/${ALL.length}</b><span>${t("ldone")}</span></div><div class="stat"><b>${(p.days||[]).length}</b><span>${t("days")}</span></div></div>
+ <h3>${t("ladder")}</h3><div class="ladder">${LEVELS.map((l,i)=>{const n=l.lessons.filter(x=>D[x.id]).length,tot=l.lessons.length||1;const cur=open(i)&&!lvlDone(l)&&(i===0||lvlDone(LEVELS[i-1])||S.unlock);return `<div class="step ${cur?"now":""}"><div class="badge" style="${open(i)?"":"background:var(--line);color:var(--mute)"}">${l.n}</div><div style="flex:1"><b>${esc(tx(l.name))}</b><div class="bar"><i style="width:${n/tot*100}%"></i></div></div></div>`}).join("")}</div>
+ ${p.cbt?`<div class="step" style="margin:10px 0">🖥️ <span>${esc(tx(CB.best))}: <b>${p.cbt.best}/${CBQ.length}</b> · ${esc(tx(CB.lastT))}: ${p.cbt.last}/${CBQ.length} (${p.cbt.date})</span></div>`:""}<h3>${t("tasks")}</h3><div style="margin:10px 0 20px">${tk.length?tk.map(x=>`<div class="step" style="margin-bottom:6px">✓ <span>${esc(tx(x.task))}</span></div>`).join(""):`<div class="soon">${t("noTasks")}</div>`}</div>
+ <label class="tog"><span>${t("demo")}</span><input type="checkbox" id="unl" ${S.unlock?"checked":""} style="width:24px;height:24px"></label>
+ ${S.active?"":`<div class="row"><button class="sec" id="rst">${t("reset")}</button></div>`}`;
+}
+
+/* ---------- render: Big Sister ---------- */
+const banner=()=>loading?`<div class="banner">${t("loading")}</div>`:`<div class="banner">${live?"🔒 "+t("liveNote"):"ℹ️ "+t("sample")}</div>`;
+const nDone=g=>Object.keys(g.done||{}).length;
+function girlRow(g,reason){const [a,b]=attOf(g);return `<button class="g" data-g="${esc(g.id)}"><div class="av">${esc(g.name.slice(0,1).toUpperCase())}</div><div><b>${esc(g.name)}</b><small>${esc(g.cohort==="rise"?t("rise"):t("spark"))} · ${esc(g.school==="out"?t("outS"):t("inS"))}${g.area?" · "+esc(g.area):""}</small><small>${reason?`<span class="flag">${esc(reason)}</span>`:`${t("lessonsDone")} ${nDone(g)}/${ALL.length} · ${t("att")} ${a}/${b}`}</small></div><div class="mini"><div class="bar"><i style="width:${nDone(g)/ALL.length*100}%"></i></div></div></button>`}
+function renderCircle(){
+ const flagged=girls.map(g=>[g,why(g)]).filter(x=>x[1]);
+ const avg=girls.length?(girls.reduce((s,g)=>s+nDone(g),0)/girls.length).toFixed(1):"0";
+ $("v-circle").innerHTML=banner()+`<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>${girls.length}</b><span>${t("nGirls")}</span></div><div class="stat"><b>${sessions.length}</b><span>${t("nSess")}</span></div><div class="stat"><b>${avg}</b><span>${t("avg")} / ${ALL.length}</span></div><div class="stat"><b>${flagged.length}</b><span>${t("need")}</span></div></div>
+ <h3 class="sec2">${t("check")}</h3>${girls.length?(flagged.length?flagged.map(([g,r])=>girlRow(g,r)).join(""):`<div class="soon">✓ ${t("ok")}</div>`):`<div class="soon">${t("noGirls")}</div>`}
+ <h3 class="sec2">${t("perLesson")}</h3><div class="panel">${ALL.map(x=>{const n=girls.filter(g=>g.done?.[x.id]).length;return `<div class="hb"><span>${esc(tx(x.t))}</span><div class="bar"><i style="width:${girls.length?n/girls.length*100:0}%"></i></div><b>${n}</b></div>`}).join("")}</div>`;
+}
+let openG="";
+function renderGirls(){
+ const g=girls.find(x=>x.id===openG);
+ let detail="";
+ if(g){const [a,b]=attOf(g);detail=`<div class="panel" id="gd"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><h3>${esc(g.name)}</h3><button class="x" data-a="closeG" aria-label="Close">×</button></div>
+  <p class="note" style="margin:0 0 10px">${t("lessonsDone")} ${nDone(g)}/${ALL.length} · ${t("att")} ${a}/${b} · ${t("last")}: ${g.last?esc(g.last):t("never")}</p>
+  ${why(g)?`<p class="flag" style="margin:0 0 10px">${esc(why(g))}</p>`:""}
+  <p class="note" style="margin:0 0 10px">🌉 ${g.prof?(()=>{const m=matchesFor(g.prof,g)[0];return esc(t("top"))+": "+esc(tx(m.o.t))+" ("+m.pct+"%)"})():esc(t("noProf"))}</p>
+  <p style="margin:0 0 4px;font-weight:700">${t("markDone")}</p>
+  ${ALL.map(x=>`<label class="chk"><input type="checkbox" data-mark="${x.id}" ${g.done?.[x.id]?"checked":""}><span>${esc(tx(x.t))}</span></label>`).join("")}
+  <div class="row"><button class="pri" data-a="learnAs">${t("learnAs")} ${esc(g.name)}</button><button class="danger" data-a="rmG">${t("remove")}</button></div></div>`}
+ $("v-girls").innerHTML=banner()+detail+`<div>${girls.length?[...girls].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>girlRow(x,"")).join(""):`<div class="soon">${t("noGirls")}</div>`}</div>
+ <h3 class="sec2">${t("add")}</h3><form class="panel fl" id="addG">
+  <input type="text" id="gName" required maxlength="30" placeholder="${esc(t("fname"))}" aria-label="${esc(t("fname"))}">
+  <div class="seg"><label><input type="radio" name="co" value="spark" checked>${t("spark")}</label><label><input type="radio" name="co" value="rise">${t("rise")}</label></div>
+  <div class="seg"><label><input type="radio" name="sc" value="in" checked>${t("inS")}</label><label><input type="radio" name="sc" value="out">${t("outS")}</label></div>
+  <input type="text" id="gArea" maxlength="40" placeholder="${esc(t("area"))}" aria-label="${esc(t("area"))}">
+  <p class="note" style="margin:0">${t("privacy")}</p>
+  <button class="pri">${t("save")}</button></form>`;
+}
+function renderSessions(){
+ const ss=sortedS();
+ $("v-sessions").innerHTML=banner()+`<h3 class="sec2" style="margin-top:0">${t("newS")}</h3><form class="panel fl" id="addS">
+  <div class="two"><label class="fl" style="gap:4px"><span class="note">${t("date")}</span><input type="date" id="sDate" value="${today()}" required></label>
+  <label class="fl" style="gap:4px"><span class="note">${t("taught")}</span><select id="sLes">${ALL.map(x=>`<option value="${x.id}">${esc(tx(x.t))}</option>`).join("")}</select></label></div>
+  <p style="margin:6px 0 0;font-weight:800">${t("came")}</p>
+  <div>${girls.length?girls.map(g=>`<label class="chk"><input type="checkbox" name="pr" value="${esc(g.id)}"><span>${esc(g.name)}</span></label>`).join(""):`<div class="soon">${t("noGirls")}</div>`}</div>
+  <button class="pri">${t("saveS")}</button></form>
+  <h3 class="sec2">${t("past")}</h3>${ss.length?ss.map(s=>{const l=ALL.find(x=>x.id===s.lesson);return `<div class="g" style="cursor:default"><div class="av" style="background:var(--teal);color:#fff">${s.present.length}</div><div><b>${esc(s.date)}</b><small>${l?esc(tx(l.t)):""} · ${s.present.length}/${girls.length} ${t("cameN")}</small></div></div>`}).join(""):`<div class="soon">${t("noSess")}</div>`}`;
+}
+function renderAll(){renderChrome();renderAbout();renderLearn();renderMatch();renderProg();renderCircle();renderGirls();renderSessions();markNav()}
+
+/* ---------- lesson flow ---------- */
+let cur=null,step=0,qa=null;
+function openLesson(id){cur=ALL.find(x=>x.id===id);step=0;qa=null;$("lesson").hidden=false;document.body.style.overflow="hidden";drawLesson()}
+function closeLesson(){stopClip();$("lesson").hidden=true;document.body.style.overflow="";cur=null;renderAll()}
+function drawLesson(){
+ stopClip();
+ const c=cur.cards.length,q=cur.quiz.length,total=c+q+2;
+ let body="";
+ if(step<c){const [h,p,ex]=cur.cards[step];
+  body=`<p class="kicker">${esc(tx(cur.t))} · ${step+1}/${c}</p><div class="card"><h2>${esc(tx(h))}</h2>${window.gobPic?gobPic(cur.id+"-"+(step+1),S.lang):""}<p>${esc(tx(p))}</p><div class="ex">${esc(tx(ex))}</div></div>
+  <div class="row">${step?`<button class="sec" data-a="back">${t("back")}</button>`:""}<button class="sec" data-a="say">🔊 ${t("listen")}</button><button class="pri" data-a="next">${t("next")}</button></div>
+  <div class="row"><button class="sec" data-a="askabout" style="flex:1">💬 ${t("askAbout")}</button></div>`}
+ else if(step<c+q){const [qq,opts,ans]=cur.quiz[step-c];
+  body=`<p class="kicker">${t("quiz")} · ${step-c+1}/${q}</p><div class="card"><h2>${esc(tx(qq))}</h2>${opts.map((o,i)=>`<button class="opt ${qa!==null&&i===qa?(i===ans?"ok":"no"):""}" data-o="${i}">${esc(tx(o))}</button>`).join("")}<div class="fb" style="color:${qa===ans?"#1c9a6c":"var(--coral)"}">${qa===null?"":qa===ans?t("ok"):t("no")}</div></div>
+  <div class="row"><button class="pri" data-a="next" ${qa===ans?"":"disabled style='opacity:.5'"}>${t("next")}</button></div>`}
+ else if(step===c+q){
+  body=`<p class="kicker">${t("task")}</p><div class="card task"><div class="big">⭐</div><h2>${t("task")}</h2><p>${esc(tx(cur.task))}</p></div>
+  ${cur.tool==="cbt"?`<div class="row"><button class="pri" data-a="cbt" style="flex:1">🖥️ ${esc(tx(CB.start))}</button></div>`:""}<div class="row"><button class="sec" data-a="later">${t("later")}</button><button class="pri" data-a="did">${t("did")}</button></div>`}
+ else{
+  body=`<div class="card" style="text-align:center"><div class="big">🎉</div><h2>${t("done")}</h2><p>${t("doneSub")}</p></div><div class="row"><button class="pri" data-a="home">${t("home")}</button></div>`}
+ $("lw").innerHTML=`<div class="lhead"><button class="x" data-a="close" aria-label="Close">×</button><div class="dots">${Array.from({length:total},(_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div></div>${body}`;
+ $("lesson").scrollTop=0;
+}
+function markDay(p){const d=today();if(!p.days)p.days=[];if(!p.days.includes(d))p.days.push(d);p.last=d}
+function finish(didTask){const id=cur.id;changeP(p=>{p.done[id]=true;if(didTask)p.tasks[id]=today();markDay(p)});step=cur.cards.length+cur.quiz.length+1;drawLesson()}
+$("lw").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.o!==undefined){if(qa===cur.quiz[step-cur.cards.length][2])return;qa=+b.dataset.o;drawLesson();return}
+ const a=b.dataset.a;
+ if(a==="close")closeLesson();
+ else if(a==="next"){step++;qa=null;drawLesson()}
+ else if(a==="back"){step--;drawLesson()}
+ else if(a==="say"){const [h,p,ex]=cur.cards[step];playClip(cur.id+"-"+(step+1)+"-"+S.lang,tx(h)+". "+tx(p)+" "+tx(ex),b)}
+ else if(a==="askabout"){const h=cur.cards[step][0],lt=tx(cur.t);closeLesson();location.hash="ask";ctx=lt;ask((S.lang==="ha"?"Ki ƙara bayyana min: ":"Explain more about: ")+tx(h))}
+ else if(a==="did")finish(true);
+ else if(a==="later")finish(false);
+ else if(a==="home"){closeLesson();location.hash="learn"}
+ else if(a&&a.startsWith("cb"))cbtAct(a,b);
+});
+
+/* ---------- practice CBT (G-O-B practice, not official JAMB software) ---------- */
+const CB={start:L("Fara gwajin CBT","Start practice CBT"),title:L("Gwajin CBT na G-O-B","G-O-B practice CBT"),
+ note:L("Wannan gwaji ne na koyo kawai, ba manhajar JAMB ta hukuma ba ce.","This is practice only, not the official JAMB software."),
+ login:L("Shiga (log in)","Candidate login"),num:L("Lambar gwaji","Practice number"),typeNum:L("Buga lambar gwaji daidai yadda take:","Type the practice number exactly as shown:"),
+ pw:L("Kalmar sirri ta gwaji","Practice password"),typePw:L("Kalmar sirri: kaduna (ƙananan haruffa)","Password: kaduna (small letters)"),
+ bad:L("Ba daidai ba. Duba kowane harafi da lamba, da Caps Lock.","Not correct. Check every letter and number, and Caps Lock."),
+ go:L("Shiga","Log in"),rules:L("Tambayoyi 10 · minti 10 · danna amsa ɗaya. Madannai: A B C D don zaɓa, N na gaba, P na baya.","10 questions · 10 minutes · click one answer. Keys: A B C D to choose, N next, P previous."),
+ begin:L("Fara jarrabawa","Begin test"),prev:L("Na baya","Previous"),next:L("Na gaba","Next"),submit:L("Tura (submit)","Submit"),
+ sure:L("Kin amsa {a} cikin {n}. Kina so ki tura yanzu? Ba za ki iya canzawa ba.","You answered {a} of {n}. Submit now? You can't change answers after."),
+ goBack:L("Koma","Go back"),yes:L("Eh, tura","Yes, submit"),timeUp:L("Lokaci ya ƙare! An tura amsoshinki.","Time's up! Your answers were submitted."),
+ score:L("Makinki","Your score"),used:L("Lokacin da kika ɗauka","Time used"),review:L("Duba amsoshi","Review answers"),
+ right:L("Amsa daidai","Correct answer"),again:L("Sake gwadawa","Try again"),logout:L("Fita (log out)","Log out"),
+ out:L("Kin fita. Madalla, kin tuna fita!","Logged out. Well done for remembering to log out!"),
+ best:L("Mafi kyawun maki a gwajin CBT","Best practice CBT score"),lastT:L("Na ƙarshe","Last"),q:L("Tambaya","Question")};
+const CBQ=[
+ ["Choose the word nearest in meaning to RAPID.",["slow","quick","quiet","late"],1],
+ ["Choose the correct option: She ___ to school every day.",["go","goes","going","gone"],1],
+ ["Choose the word opposite in meaning to GENEROUS.",["kind","mean","rich","happy"],1],
+ ["What is 15% of 200?",["20","30","15","35"],1],
+ ["Solve for x: 2x + 6 = 14",["3","4","5","8"],1],
+ ["A trader buys a bag for ₦800 and sells it for ₦1,000. What is the profit percentage?",["20%","25%","200%","80%"],1],
+ ["Which key deletes the letter before the cursor?",["Shift","Enter","Backspace","Tab"],2],
+ ["Which is the safest password?",["amina123","password","mango-river-lamp7","123456"],2],
+ ["A message says you won a scholarship but must pay ₦5,000 first. This is most likely:",["A scam","A real scholarship","A government grant","A school fee"],0],
+ ["Which part of a computer do you use to point and click?",["Monitor","Mouse","Speaker","Printer"],1]];
+const CB_NUM="GB27-4815",CB_PW="kaduna",CB_SECS=600;
+let cb=null,cbTimer=null;
+const fmtT=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+function cbtOpen(){cb={st:"login",i:0,a:Array(CBQ.length).fill(null),left:CB_SECS,err:"",conf:false,msg:""};cbtDraw()}
+function cbtStop(){clearInterval(cbTimer);cbTimer=null}
+function cbtClose(){cbtStop();cb=null;drawLesson()}
+function cbtSubmit(auto){cbtStop();const sc=cb.a.filter((x,i)=>x===CBQ[i][2]).length;cb.st="done";cb.score=sc;cb.msg=auto?tx(CB.timeUp):"";
+ changeP(p=>{const o=p.cbt||{best:0};p.cbt={best:Math.max(o.best||0,sc),last:sc,date:today()};markDay(p)});cbtDraw()}
+function cbtDraw(){
+ const head=`<div class="lhead"><button class="x" data-a="cbClose" aria-label="Close">×</button><b>🖥️ ${esc(tx(CB.title))}</b></div>`;let body="";
+ if(cb.st==="login"){
+  body=`<div class="card"><h2>${esc(tx(CB.login))}</h2><p class="cbt-note">${esc(tx(CB.note))}</p>
+  <p>${esc(tx(CB.typeNum))} <b style="font-size:22px;letter-spacing:2px">${CB_NUM}</b></p>
+  <label>${esc(tx(CB.num))}<input class="cbt-in" id="cbNum" autocomplete="off" spellcheck="false"></label>
+  <p class="cbt-note">${esc(tx(CB.typePw))}</p>
+  <label>${esc(tx(CB.pw))}<input class="cbt-in" id="cbPw" type="password" autocomplete="off"></label>
+  ${cb.err?`<div class="fb" style="color:var(--coral)">${esc(cb.err)}</div>`:""}</div>
+  <div class="row"><button class="pri" data-a="cbLogin">${esc(tx(CB.go))}</button></div>`}
+ else if(cb.st==="ready"){
+  body=`<div class="card"><h2>${esc(tx(CB.title))}</h2><p>${esc(tx(CB.rules))}</p><p class="cbt-note">${esc(tx(CB.note))}</p></div>
+  <div class="row"><button class="pri" data-a="cbBegin">${esc(tx(CB.begin))}</button></div>`}
+ else if(cb.st==="test"){const [q,o]=CBQ[cb.i],n=CBQ.length,done=cb.a.filter(x=>x!==null).length;
+  body=`<div class="cbt-top"><span>${esc(tx(CB.q))} ${cb.i+1}/${n}</span><span class="cbt-clock ${cb.left<=60?"low":""}" id="cbClock" role="timer">${fmtT(cb.left)}</span></div>
+  <div class="card"><h2 style="font-size:22px">${esc(q)}</h2>${o.map((x,k)=>`<button class="opt ${cb.a[cb.i]===k?"ok":""}" data-a="cbPick" data-k="${k}">${"ABCD"[k]}. ${esc(x)}</button>`).join("")}</div>
+  <div class="row"><button class="sec" data-a="cbPrev" ${cb.i?"":"disabled style='opacity:.5'"}>${esc(tx(CB.prev))}</button><button class="sec" data-a="cbNext" ${cb.i<n-1?"":"disabled style='opacity:.5'"}>${esc(tx(CB.next))}</button></div>
+  <div class="cbt-grid">${CBQ.map((_,k)=>`<button class="${cb.a[k]!==null?"ans":""} ${k===cb.i?"on":""}" data-a="cbGo" data-k="${k}" aria-label="${esc(tx(CB.q))} ${k+1}">${k+1}</button>`).join("")}</div>
+  ${cb.conf?`<div class="card task"><p>${esc(fill(tx(CB.sure),{a:done,n}))}</p><div class="row"><button class="sec" data-a="cbNo">${esc(tx(CB.goBack))}</button><button class="pri" data-a="cbYes">${esc(tx(CB.yes))}</button></div></div>`
+   :`<div class="row"><button class="pri" data-a="cbSub" style="flex:1">${esc(tx(CB.submit))}</button></div>`}
+  <p class="cbt-note">${esc(tx(CB.rules))}</p>`}
+ else if(cb.st==="done"){const n=CBQ.length;
+  body=`${cb.msg?`<div class="banner">${esc(cb.msg)}</div>`:""}<div class="card" style="text-align:center"><div class="big">${cb.score>=7?"🎉":"💪"}</div><h2>${esc(tx(CB.score))}: ${cb.score}/${n}</h2><p>${esc(tx(CB.used))}: ${fmtT(CB_SECS-cb.left)}</p></div>
+  <h3>${esc(tx(CB.review))}</h3>${CBQ.map(([q,o,r],k)=>`<div class="step" style="margin-bottom:6px;display:block">${cb.a[k]===r?"✓":"✕"} ${k+1}. ${esc(q)}<br><span class="cbt-note">${esc(tx(CB.right))}: ${"ABCD"[r]}. ${esc(o[r])}</span></div>`).join("")}
+  <div class="row"><button class="sec" data-a="cbAgain">${esc(tx(CB.again))}</button><button class="pri" data-a="cbOut">${esc(tx(CB.logout))}</button></div>`}
+ $("lw").innerHTML=head+body;$("lesson").scrollTop=0;
+ if(cb.st==="login")setTimeout(()=>$("cbNum")?.focus(),0);
+}
+function cbtTick(){if(!cb||cb.st!=="test")return cbtStop();cb.left--;const c=$("cbClock");if(c){c.textContent=fmtT(cb.left);c.classList.toggle("low",cb.left<=60)}if(cb.left<=0)cbtSubmit(true)}
+function cbtAct(a,b){
+ if(a==="cbt"){cbtOpen();return}
+ if(!cb)return;
+ if(a==="cbClose")cbtClose();
+ else if(a==="cbLogin"){const n=$("cbNum").value.trim(),p=$("cbPw").value;if(n===CB_NUM&&p===CB_PW){cb.st="ready";cb.err=""}else cb.err=tx(CB.bad);cbtDraw()}
+ else if(a==="cbBegin"){cb.st="test";cbtDraw();cbtStop();cbTimer=setInterval(cbtTick,1000)}
+ else if(a==="cbPick"){cb.a[cb.i]=+b.dataset.k;cbtDraw()}
+ else if(a==="cbPrev"){if(cb.i>0)cb.i--;cbtDraw()}
+ else if(a==="cbNext"){if(cb.i<CBQ.length-1)cb.i++;cbtDraw()}
+ else if(a==="cbGo"){cb.i=+b.dataset.k;cbtDraw()}
+ else if(a==="cbSub"){cb.conf=true;cbtDraw()}
+ else if(a==="cbNo"){cb.conf=false;cbtDraw()}
+ else if(a==="cbYes")cbtSubmit(false);
+ else if(a==="cbAgain")cbtOpen();
+ else if(a==="cbOut"){toast(tx(CB.out));cbtClose()}
+}
+$("lw").addEventListener("keydown",e=>{if(e.key==="Enter"&&cb&&cb.st==="login"&&e.target.classList.contains("cbt-in"))cbtAct("cbLogin")});
+document.addEventListener("keydown",e=>{if(!cb||cb.st!=="test"||cb.conf||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase(),i="ABCD".indexOf(k);
+ if(i>=0&&i<CBQ[cb.i][1].length){cb.a[cb.i]=i;cbtDraw()}else if(k==="N"&&cb.i<CBQ.length-1){cb.i++;cbtDraw()}else if(k==="P"&&cb.i>0){cb.i--;cbtDraw()}});
+
+
+/* ---------- AI ---------- */
+let sample=null,tts=null,ctx="",hist=[],busy=false;
+function sys(){return `You are Kaira, a warm, patient AI study buddy in "G-O-B" (short for Girls Opportunity Bridge; always call it G-O-B; tagline: Bridging girls to a digital future), a program teaching digital skills and AI to girls aged 13-20 in northern Kaduna, Nigeria. Some are in school, some are out of school; many are new to smartphones. Girls meet in weekly circles at school, led by local "Big Sisters" (young women 18-24 who mentor them).
+Rules:
+- Reply in ${S.lang==="ha"?"simple, everyday Hausa (Kano/Kaduna style). If she writes in English, you may reply in English":"simple English. If she writes in Hausa, reply in simple Hausa"}.
+- Keep it short: under 120 words, short sentences or numbered steps, plain text only (no markdown, no asterisks, no headings).
+- Use examples from everyday northern Nigerian life: school, market, family, tailoring, cooking, farming, small business.
+- Be encouraging, respectful of Hausa culture, Islamic values and families. Keep everything age-appropriate for a 13-year-old.
+- For homework, help her understand with hints and steps; do not just give answers to copy.
+- Never ask for her full name, address, phone number, photos, school name or passwords.
+- Her message may come from voice dictation, so expect missing punctuation or misheard words; guess the meaning kindly. Your reply may be read aloud, so write it to be heard: short sentences, no symbols or lists with special characters. If she shares them, gently tell her not to share personal details online.
+- If she mentions abuse, danger, being forced into something, self-harm, or a health emergency: respond with kindness, say it is not her fault and she is not alone, and urge her to talk now to her Big Sister, a trusted adult, or call 112 (Nigeria emergency). Do not give detailed advice on these.
+- Do not give medical, legal or religious rulings; suggest asking a qualified person (health worker, teacher, Malam).
+- G-O-B has an Opportunities tab that matches girls to scholarships and trainings and shows what they still need. Never invent specific scholarships, organisations, deadlines or amounts. When she asks how to prepare for an opportunity, give a short, realistic step-by-step plan using the G-O-B levels (Level 1 Digital basics, Level 2 Everyday AI, Level 3 My career path: career quiz, AI in every job, JAMB subject combinations, scholarships, email, CV, applications, interviews, earning with digital skills, dream project) and her Big Sister, and tell her to confirm details with her Big Sister.
+- For JAMB subject combinations and admission requirements, give common examples only and always tell her to confirm in the official JAMB brochure, the university's website and with her teacher. For CVs and personal statements, coach her to write in her own words and never invent achievements.
+- Stay on G-O-B topics: phones and internet, online safety, AI, school subjects and study, careers and how AI helps in each job, JAMB and admission, scholarships and opportunities, CVs, applications, interviews, and digital or small-business skills. If she asks about something else (celebrities, gossip, romance, politics, games), kindly say you are her G-O-B study buddy and suggest a related learning question instead.
+- Help her see that whatever she loves, she can start learning it now, before JAMB, and that her dream of more education does not end after secondary school or marriage.
+- Never give links to YouTube, Facebook, TikTok, Instagram or any other website or app, and never invent web addresses. If she needs more, point her to her G-O-B lessons and her Big Sister. The only websites you may name are official ones she must use anyway: the JAMB website (jamb.gov.ng) and her exam body (WAEC or NECO).
+- For computer-based tests (CBT): give calm, practical tips (mouse, keyboard, logging in, skipping hard questions, watching the clock). The 2027 UTME is 15-25 March 2027. Suggest the G-O-B practice CBT in lessons "Using a computer" and "Practise a CBT exam".
+- For advanced ICT training after G-O-B: you may describe the kinds of options (free online courses, free tech bootcamps for young women 16+, the Kaduna State vocational institute, a free government online academy for 18+, the National Open University for study from home, even after marriage). Do not give their websites or deadlines: send her to her Big Sister's checked list.
+- If you are not sure, say so. When useful, end with one small question or next step.
+${ctx?`She is currently studying the lesson: "${ctx}".`:""}`}
+function bubble(role,text){const d=document.createElement("div");d.className="msg "+role;const s=document.createElement("span");s.textContent=text;d.append(s);$("chat").append(d);d.scrollIntoView({block:"end",behavior:"smooth"});return d}
+function addSay(d,getText){if(!tts)return;const b=document.createElement("button");b.className="say";b.type="button";b.textContent="🔊 "+t("listen");b.onclick=()=>speak(getText());d.append(b)}
+async function ask(q){
+ q=q.trim();if(!q||busy)return;
+ if(!sample){bubble("k",t("noAI"));return}
+ busy=true;bubble("u",q);hist.push({role:"user",content:q});
+ const d=bubble("k",t("think")),sp=d.firstChild;
+ const msgs=hist.slice(-12);if(msgs[0].role!=="user")msgs.shift();
+ const input=[{role:"user",content:sys()+"\n\nHer message: "+msgs[0].content},...msgs.slice(1)];
+ try{const r=await sample(input,{cache:false,onText:({text})=>{sp.textContent=text;d.scrollIntoView({block:"end"})}});
+  sp.textContent=r.text;hist.push({role:"assistant",content:r.text});addSay(d,()=>sp.textContent);changeP(markDay);if(tts&&(voiceTurn||S.speakAll!==false))speak(r.text)}
+ catch(e){sp.textContent=e&&e.code==="rate_limited"?(S.lang==="ha"?"Kaira ta gaji kaɗan. Ki jira minti ɗaya.":"Kaira needs a short break. Try again in a minute."):(S.lang==="ha"?"An samu matsala. Ki sake gwadawa.":"Something went wrong. Please try again.");hist.pop()}
+ busy=false;
+}
+async function speak(text){if(!tts){toast(S.lang==="ha"?"Ba a samu murya a nan ba":"Voice isn't available here");return}try{await tts.speak(text.slice(0,1900),S.lang==="en"?{language:"en"}:{})}catch(e){}}
+/* recorded lesson voice: plays audio/<lesson>-<card>-<lang>.mp3, else the built-in reader */
+let clip=null;const CLIP_LANGS=["ha"]; // languages with recordings in audio/
+function stopClip(){if(!clip)return;const c=clip;clip=null;c.a.pause();if(c.b.isConnected)c.b.textContent="🔊 "+t("listen")}
+function playClip(name,text,b){
+ if(clip&&clip.name===name){stopClip();return}
+ stopClip();if(!CLIP_LANGS.includes(name.split("-").pop())){speak(text);return}
+ if(tts)tts.stop().catch(()=>{});
+ const a=new Audio("audio/"+name+".mp3"),me=clip={a,b,name};let failed=false;
+ const fail=()=>{if(failed||clip!==me)return;failed=true;stopClip();speak(text)};
+ b.textContent="⏹ "+(S.lang==="ha"?"Tsaya":"Stop");
+ a.onended=()=>{if(clip===me)stopClip()};a.onerror=fail;a.play().catch(fail);
+}
+/* voice input */
+let dict=null,listening=false,heard="",voiceTurn=false;
+function micUI(){$("mic").classList.toggle("on",listening);$("mic").setAttribute("aria-pressed",listening);$("micL").textContent=listening?t("micOn"):t("micOff")}
+$("mic").addEventListener("click",()=>{
+ if(!dict)return;
+ if(listening){dict.stop().catch(()=>{});return}
+ heard="";$("askI").value="";
+ dict.start().catch(e=>{listening=false;micUI();if(e&&e.code==="not_granted"){$("voice").hidden=true;toast(t("micNo"))}});
+});
+function setupDict(d){
+ dict=d;if(!d)return;$("voice").hidden=false;
+ d.onPartial(({text})=>{$("askI").value=(heard+" "+text).trim()});
+ d.onFinal(({text})=>{heard=(heard+" "+text).trim();$("askI").value=heard});
+ d.onState(({state})=>{listening=state==="listening";micUI();
+  if(!listening&&heard){const q=heard;heard="";$("askI").value="";voiceTurn=true;ask(q).finally(()=>voiceTurn=false)}});
+}
+$("spk").addEventListener("change",e=>{S.speakAll=e.target.checked;save()});
+$("askF").addEventListener("submit",e=>{e.preventDefault();const v=$("askI").value;$("askI").value="";ask(v)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+
+/* ---------- nav ---------- */
+const ALLV=["about","learn","match","ask","progress","circle","girls","sessions"];
+function view(){const h=(location.hash||"").slice(1);return ALLV.includes(h)?h:(S.role==="sister"?"circle":"learn")}
+function markNav(){const v=view();for(const a of document.querySelectorAll("nav a"))a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")}
+function route(){
+ const v=view(),r=v==="about"?S.role:["circle","girls","sessions"].includes(v)?"sister":"girl";
+ if(r!==S.role){S.role=r;save();renderChrome()}
+ for(const k of ALLV)$("v-"+k).hidden=k!==v;
+ markNav();
+ if(v==="ask"&&!$("chat").children.length)bubble("k",t("hello"));
+}
+addEventListener("hashchange",route);
+function setRole(r){S.role=r;save();location.hash=r==="sister"?"circle":"learn";renderAll();route()}
+$("rGirl").onclick=()=>setRole("girl");$("rSis").onclick=()=>setRole("sister");
+document.querySelector("main").addEventListener("change",e=>{
+ const el=e.target;
+ if(el.id==="who"){S.active=el.value;save();$("chat").innerHTML="";hist=[];renderAll();route()}
+ else if(el.id==="unl"){S.unlock=el.checked;save();renderAll()}
+ else if(el.dataset.mark){const g=girls.find(x=>x.id===openG);if(!g)return;const c={...g,done:{...(g.done||{})}};if(el.checked)c.done[el.dataset.mark]=true;else delete c.done[el.dataset.mark];put("girls",c)}
+});
+document.querySelector("main").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("ls")&&!b.disabled)return openLesson(b.dataset.id);
+ if(b.id==="rst"){if(b.dataset.c){Object.assign(S,{done:{},tasks:{},days:[],unlock:false});save();renderAll()}else{b.dataset.c=1;b.textContent=t("yes");b.style.background="var(--coral)";b.style.color="#fff"}return}
+ if(b.dataset.g){openG=b.dataset.g;location.hash="girls";renderGirls();route();$("gd")?.scrollIntoView({behavior:"smooth"});return}
+ const a=b.dataset.a;
+ if(a==="goLearn"){setRole("girl");scrollTo(0,0);return}
+ if(a==="goSis"){setRole("sister");scrollTo(0,0);return}
+ if(a==="goMatch"){S.role="girl";save();location.hash="match";renderAll();route();scrollTo(0,0);return}
+ if(a==="editProf"){editProf=true;renderMatch();return}
+ if(a==="gapLvl"){const n=+b.dataset.n,lv=LEVELS[n-1];if(!lv.lessons.length){toast(t("l3soon"));return}const x=nextLesson();if(x)openLesson(x.id);else toast(t("l3soon"));return}
+ if(a==="askOpp"||a==="gapPy"){const o=OPPS.find(x=>x.id===b.dataset.o),m=scoreOpp(o,P().prof);ctx="";location.hash="ask";
+  const gaps=m.gap.map(g=>g[0]).join("; ");
+  ask(S.lang==="ha"?`Ina so in shiga "${tx(o.t)}" (${tx(o.d)}). Abin da ya rage min: ${gaps||"babu"}. Ki ba ni tsari mai sauƙi, mataki-mataki, don in shirya.`:`I want to join "${tx(o.t)}" (${tx(o.d)}). What I still need: ${gaps||"nothing"}. Give me a simple step-by-step plan to get ready.`);return}
+ if(a==="closeG"){openG="";renderGirls()}
+ else if(a==="learnAs"){S.active=openG;S.role="girl";save();$("chat").innerHTML="";hist=[];location.hash="learn";renderAll();route();scrollTo(0,0)}
+ else if(a==="rmG"){if(b.dataset.c){const id=openG;openG="";if(S.active===id){S.active="";save()}del("girls",id)}else{b.dataset.c=1;b.textContent=t("sure")}}
+});
+document.querySelector("main").addEventListener("submit",e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==="addG"){const name=$("gName").value.trim().split(/\s+/)[0];if(!name)return;
+  put("girls",{id:rid(),name,cohort:f.querySelector("[name=co]:checked").value,school:f.querySelector("[name=sc]:checked").value,area:$("gArea").value.trim(),joined:today(),done:{},tasks:{},days:[],last:""});toast(t("savedG")+": "+name);f.reset()}
+ if(f.id==="profF"){const v=n=>f.querySelector(`[name=${n}]:checked`)?.value;const pr={age:v("age"),stage:v("stage"),int:v("int"),place:v("place")};if(Object.values(pr).some(x=>!x))return;editProf=false;changeP(p=>{p.prof=pr});renderAll();scrollTo(0,0);return}
+ if(f.id==="addS"){const present=[...f.querySelectorAll("[name=pr]:checked")].map(x=>x.value);
+  put("sessions",{id:rid(),date:$("sDate").value||today(),lesson:$("sLes").value,present});toast(t("savedS"));f.reset();$("sDate").value=today()}
+});
+$("hGo").addEventListener("click",()=>{if(S.role==="sister"){location.hash="sessions";return}location.hash="learn";const x=nextLesson();if(x)openLesson(x.id)});
+function setLang(l){S.lang=l;save();$("chat").innerHTML="";hist=[];renderAll();route()}
+$("lHa").onclick=()=>setLang("ha");$("lEn").onclick=()=>setLang("en");
+if(firstVisit&&!location.hash)history.replaceState(null,"","#about");
+renderAll();route();
+
+/* ---------- capabilities ---------- */
+const stopLoad=()=>{if(loading){loading=false;renderAll();route()}};
+setTimeout(stopLoad,10000);
+(async()=>{
+ if(!window.claude){stopLoad();return}
+ claude.use("sample").then(x=>sample=x).catch(()=>{});
+ claude.use("tts").then(x=>{tts=x;if(x)$("spkRow").hidden=false}).catch(()=>{});
+ claude.use("dictation").then(setupDict).catch(()=>{});
+ try{
+  db=await claude.use("db");const u=await claude.use("user");
+  if(!db){stopLoad();return}
+  if(u){const id=await u.id();if(id){const doc=db.doc("data/users/"+id+"/progress");try{const snap=await doc.get();
+   if(snap.exists){const r=snap.data();S.done=Object.assign({},r.done||{},S.done);S.tasks=Object.assign({},r.tasks||{},S.tasks);S.days=[...new Set([...(r.days||[]),...S.days])];S.unlock=!!(r.unlock||S.unlock)}
+   dbDoc=doc;save()}catch(e){}}}
+  let gotG=false,gotS=false;
+  const go=()=>{if(gotG&&gotS){live=true;loading=false;renderAll();route()}};
+  db.collection("girls").onSnapshot(s=>{if(!gotG&&s.metadata?.fromCache&&!s.docs.length)return;girls=s.docs.map(d=>({...d.data(),id:d.id}));gotG=true;go()},()=>stopLoad());
+  db.collection("sessions").onSnapshot(s=>{if(!gotS&&s.metadata?.fromCache&&!s.docs.length)return;sessions=s.docs.map(d=>({...d.data(),id:d.id}));gotS=true;go()},()=>stopLoad());
+ }catch(e){stopLoad()}
+})();
+}
+</script>
+</body>
+</html>
