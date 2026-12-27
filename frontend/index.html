@@ -116,6 +116,11 @@ nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(
 .rq{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
 .rq .gap{flex:1}.rq button{font-size:13px;min-height:36px;padding:0 10px}
 .olbl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:10px 0 2px}
+.osec{font-size:22px;margin:18px 0 10px}
+.owhen{margin:12px 0 6px;font-weight:800;font-size:15px}.owhen.on{color:light-dark(#0b6b4a,#6fd9b0)}
+.odesc{margin:0 0 6px;font-size:15px}
+.olink{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:space-between;min-height:44px;margin:12px 0 0;padding:8px 14px;border-radius:12px;background:var(--teal2);color:var(--ink);font-weight:800}
+.olink small{font-weight:600;overflow-wrap:anywhere}
 .quote{font:800 20px/1.3 "Baloo 2",sans-serif;color:var(--teal);border-inline-start:5px solid var(--sun);padding:4px 0 4px 12px;margin:0 0 18px}
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 12px;color:var(--mute);text-decoration:none;font-weight:800;font-size:13px}
 nav a svg{width:24px;height:24px}
@@ -481,34 +486,82 @@ const MT={
  ha:{matchN:"Tallafin karatu",mHi:"Tallafin karatu da horon da suka dace da ke",mSub:"Faɗa mana kaɗan game da ke. Za mu nuna miki tallafin karatu da horo, dalilin da suka dace, da abin da ya rage miki. Kowane gibi darasinki ne na gaba.",
   age:"Shekarunki",a13:"13-15",a16:"16-17",a18:"18-20",stage:"Karatunki",jss:"Ƙaramar sakandare (JSS)",ss:"Babbar sakandare (SS1-SS3)",out:"Ba na makaranta yanzu",fin:"Na gama sakandare",
   int:"Me kike so ki koya?",ai:"AI",code:"Rubuta code",design:"Zane da hotuna",biz:"Sana'a ta intanet",place:"Ina kike zaune?",kd:"Jihar Kaduna",oth:"Wata jiha",
-  find:"Nemo tallafin da ya dace da ni",edit:"Canja bayanaina",fits:"Ya dace saboda",needs:"Abin da ya rage",close:"Cike gibin",plan:"Tsari daga Kaira",askOpp:"Tambayi Kaira yadda zan shirya",ready:"A shirye kike! Ki gaya wa Babbar 'Yar'uwarki don ta taimaka miki ki nema.",
-  sampleOpp:"Misalan tallafi da horo ne don nuni. Masu kula za su saka na gaske da aka tabbatar.",honest:"Ba mu taɓa ƙirƙirar tallafi ba. Kowane abin da ya rage an faɗa a fili.",
+  find:"Nemo tallafin da ya dace da ni",edit:"Canja bayanaina",fits:"Ya dace saboda",needs:"Abin da ya rage",close:"Cike gibin",askOpp:"Tambayi Kaira yadda zan shirya",ready:"A shirye kike! Ki gaya wa Babbar 'Yar'uwarki don ta taimaka miki ki nema.",
+  realOpp:"Waɗannan na gaske ne. Mun duba kowannensu a shafinsa na hukuma ko sanarwar hukuma a {d}. Kwanaki na iya canjawa, don haka ki sake dubawa kafin ki nema.",noPay:"Kar ki biya kowa kuɗi don neman tallafi. Ki nema tare da Babbar 'Yar'uwarki.",
+  secNow:"A buɗe yanzu",secNext:"Ki shirya don na gaba",prep:"Ki tanadi",site:"Shafin hukuma",ty_gov:"Gwamnati",ty_ngo:"Ƙungiya mai zaman kanta (NGO)",ty_com:"Kamfani",ty_gob:"Shirinmu",
+  wAfter:"Bayan kin gama shirin G-O-B.",wAlways:"A buɗe yake duk shekara.",wOpen:"A buɗe yake. Za a rufe {d}.",wLeft:"Saura kwana {d}.",wOne:"Saura kwana 1.",wLast:"Yau ce ranar ƙarshe!",wClosed:"An rufe zagayen wannan karon.",wUni:"Na lokacin da kika samu gurbin karatu bayan sakandare.",wNext:"Ana sa ran na gaba: {d} (ba a sanar da rana ba tukuna).",
+  rAges:"Shekaru: {l}",gAges:"Shekaru: {l}",
   privM:"Ba ma tambayar suna, makaranta ko lambar waya.",l3soon:"Mataki na 3 zai zo a da'irarki nan ba da jimawa ba.",top:"Mafi dacewa",
   rLoc:"Kina Jihar Kaduna",gLoc:"Don 'yan matan Jihar Kaduna ne kawai",rAge:"Shekarunki sun dace",gAge:"Sai 'yar shekara {n} zuwa sama",rSt:"Matakin karatunki ya dace",gSt:"Don: {l}",
-  rLv:"Kin gama Mataki na {n}: {l}",gLv:"Gama Mataki na {n}: {l}",rInt:"Ya dace da sha'awarki: {l}",gInt:"Ya fi dacewa da sha'awar: {l}",gPy:"Python matsakaici (Mataki na 3)",
+  rLv:"Kin gama Mataki na {n}: {l}",gLv:"Shirin G-O-B: ki gama Mataki na {n}: {l}",rInt:"Ya dace da sha'awarki: {l}",gInt:"Ya fi dacewa da sha'awar: {l}",
   noProf:"Ba ta cika bayananta na tallafin karatu ba tukuna"},
  en:{matchN:"Scholarships",mHi:"Scholarships and trainings that fit you",mSub:"Tell us a little about you. We'll show scholarships and trainings, why they fit, and what you still need. Every gap becomes your next lesson.",
   age:"Your age",a13:"13-15",a16:"16-17",a18:"18-20",stage:"Your schooling",jss:"Junior secondary (JSS)",ss:"Senior secondary (SS1-SS3)",out:"Not in school now",fin:"Finished secondary",
   int:"What do you want to learn?",ai:"AI",code:"Coding",design:"Design",biz:"Selling online",place:"Where do you live?",kd:"Kaduna State",oth:"Another state",
-  find:"Find my scholarships",edit:"Edit my details",fits:"Why it fits",needs:"What you still need",close:"Close this gap",plan:"Plan from Kaira",askOpp:"Ask Kaira how to prepare",ready:"You're ready! Tell your Big Sister so she can help you apply.",
-  sampleOpp:"These are sample listings for the demo. Coordinators will add real, verified scholarships and trainings.",honest:"We never invent awards. Every missing requirement is shown honestly.",
+  find:"Find my scholarships",edit:"Edit my details",fits:"Why it fits",needs:"What you still need",close:"Close this gap",askOpp:"Ask Kaira how to prepare",ready:"You're ready! Tell your Big Sister so she can help you apply.",
+  realOpp:"These are real. We checked each one against its official website or official announcement on {d}. Dates can change, so check again before you apply.",noPay:"Never pay anyone to apply. Apply together with your Big Sister.",
+  secNow:"Open now",secNext:"Get ready for these next",prep:"Have these ready",site:"Official website",ty_gov:"Government",ty_ngo:"Non-profit (NGO)",ty_com:"Company",ty_gob:"Our own programme",
+  wAfter:"After you finish the G-O-B programme.",wAlways:"Open all year round.",wOpen:"Open now. Closes {d}.",wLeft:"{d} days left.",wOne:"1 day left.",wLast:"Today is the last day!",wClosed:"This round has closed.",wUni:"For when you have an admission after secondary school.",wNext:"Next round expected: {d} (date not announced yet).",
+  rAges:"Age: {l}",gAges:"Age: {l}",
   privM:"We never ask for your name, school or phone number.",l3soon:"Level 3 is coming to your circle soon.",top:"Best fit",
   rLoc:"You live in Kaduna State",gLoc:"Only for girls in Kaduna State",rAge:"Your age fits",gAge:"Must be {n} or older",rSt:"Your schooling level fits",gSt:"For: {l}",
-  rLv:"You finished Level {n}: {l}",gLv:"Finish Level {n}: {l}",rInt:"Matches your interest: {l}",gInt:"Best for an interest in: {l}",gPy:"Intermediate Python (Level 3)",
+  rLv:"You finished Level {n}: {l}",gLv:"G-O-B preparation: finish Level {n}: {l}",rInt:"Matches your interest: {l}",gInt:"Best for an interest in: {l}",
   noProf:"Hasn't filled in her scholarship details yet"}
 };
 for(const l of ["ha","en"])Object.assign(T[l],MT[l]);
+/* Real listings only. Each was checked against its official website or announcement on the CHECKED date; to = last day of the round, next = when a new round is expected. */
+const CHECKED="2026-12-27";
+const X=(ha,en)=>({k:"x",t:L(ha,en)}),AGE=(ok,ha,en)=>({k:"ages",ok,t:L(ha,en)});
+const ADM=X("Gurbin karatu a jami'ar gwamnati (tarayya ko jiha)","Admission to a federal or state university");
 const OPPS=[
- {id:"o1",t:L("Tallafin koyon kwamfuta na farko","Beginner ICT scholarship"),d:L("Kujerar koyo kyauta a cibiyar ICT ta unguwa, wata 3.","A free seat at a local ICT centre for 3 months."),r:[{k:"loc"},{k:"age",n:13},{k:"stage",v:["jss","ss","out","fin"]},{k:"lvl",n:1}]},
- {id:"o2",t:L("Horon AI na 'yan mata","Girls in AI training"),d:L("Horo na ƙarshen mako, mako 6, a kan amfani da AI wajen warware matsaloli.","A 6-week weekend course on using AI to solve real problems."),r:[{k:"loc"},{k:"age",n:13},{k:"stage",v:["ss","out","fin"]},{k:"lvl",n:2},{k:"int",v:["ai"]}]},
- {id:"o3",t:L("Koyon code na farko","Coding for beginners"),d:L("Kwas ɗin intanet kyauta: Scratch sannan Python na farko.","A free online course: Scratch, then first steps in Python."),r:[{k:"age",n:13},{k:"lvl",n:2},{k:"int",v:["code","ai"]}]},
- {id:"o4",t:L("Sana'a ta intanet ga matasa mata","Online business for young women"),d:L("Koyon tallata kaya a WhatsApp da Instagram, da lissafin riba.","Learn to sell on WhatsApp and Instagram, and to count profit."),r:[{k:"age",n:16},{k:"lvl",n:1},{k:"int",v:["biz","design"]}]},
- {id:"o5",t:L("Tallafin komawa makaranta","Back-to-school support"),d:L("Taimako wajen sake rajista da kuɗin jarrabawa.","Help with re-registration and exam fees."),r:[{k:"loc"},{k:"stage",v:["out"]},{k:"lvl",n:1}]},
- {id:"o6",t:L("Kimiyyar bayanai (mataki na gaba)","Advanced data science"),d:L("Horo mai zurfi kan bayanai da AI ga waɗanda suka iya Python.","In-depth data and AI training for girls who already know Python."),r:[{k:"age",n:16},{k:"stage",v:["ss","fin"]},{k:"lvl",n:2},{k:"int",v:["ai","code"]},{k:"py"}]},
- {id:"o8",t:L("Horon ICT mai zurfi bayan makaranta","Advanced ICT training after school"),d:L("Horon fasaha kyauta ga 'yan mata 16+ (data, design, code, cybersecurity). Babbar 'Yar'uwa tana duba kwanaki a jerin da aka tantance.","Free tech training for young women 16+ (data, design, coding, cybersecurity). Your Big Sister checks dates on the checked list."),r:[{k:"age",n:16},{k:"stage",v:["ss","out","fin"]},{k:"lvl",n:2},{k:"int",v:["code","ai","design"]}]},
- {id:"o7",t:L("Zama Babbar 'Yar'uwa","Become a Big Sister"),d:L("Ki jagoranci da'irar G-O-B a unguwarku, tare da horo da ɗan alawus.","Lead a G-O-B circle in your area, with training and a small stipend."),r:[{k:"age",n:18},{k:"lvl",n:1},{k:"lvl",n:2}]}
+ {id:"gwc",by:"Girls Who Code",ty:"ngo",url:"https://girlswhocode.com/programs/pathways",to:"2027-01-06",next:L("lokacin bazara na 2027","summer 2027"),
+  t:L("Girls Who Code Pathways: koyon code da AI","Girls Who Code Pathways: coding and AI"),d:L("Kwas na intanet kyauta, daga 1 ga Maris zuwa 16 ga Afrilu 2027: AI, bayanai, gina shafin yanar gizo, tsaron intanet ko ƙirƙirar wasa. Da Turanci ake yi.","A free online course from 1 March to 16 April 2027: AI, data, websites, cybersecurity or game design. It is in English."),
+  r:[AGE(["13","16","18"],"14 zuwa 18 a ranar 1 ga Maris 2027","14 to 18 on 1 March 2027"),{k:"stage",v:["ss"]},{k:"int",v:["code","ai","design"]},{k:"lvl",n:2}],
+  p:[L("Kwamfuta da intanet na mako 6 zuwa 7","A computer and internet for 6 to 7 weeks"),L("Izinin iyaye idan ba ki kai 18 ba","Your parent's permission if you are under 18")]},
+ {id:"techno",by:"Technovation",ty:"ngo",url:"https://technovationchallenge.org/competition/",to:"2027-03-11",next:L("Oktoba 2027","October 2027"),
+  t:L("Technovation Girls: gasar gina manhaja","Technovation Girls: app-building competition"),d:L("Gasar duniya kyauta. Ƙungiyar 'yan mata 1 zuwa 5 suna gina manhaja da ke magance matsala a unguwarsu. A miƙa aiki kafin 5 ga Mayu 2027.","A free worldwide competition. A team of 1 to 5 girls builds an app that solves a problem in their community. Projects are due 5 May 2027."),
+  r:[AGE(["13","16","18"],"18 ko ƙasa da haka","18 or younger"),{k:"int",v:["code","ai","design","biz"]},{k:"lvl",n:2}],
+  p:[L("Ƙawaye har 4 da babba mai jagora","Up to 4 friends and an adult mentor"),L("Waya ko kwamfuta da intanet","A phone or computer with internet"),L("Izinin iyaye","Your parent's signed permission")]},
+ {id:"dsn",by:"Digital Skills Nigeria (Microsoft)",ty:"com",url:"https://www.digitalskillsnigeria.org/",always:1,
+  t:L("Digital Skills Nigeria: kwasa-kwasai kyauta da takardar shaida","Digital Skills Nigeria: free courses with certificates"),d:L("Koyo a lokacinki: ƙwarewar kwamfuta ta farko, AI, bayanai da tsaron intanet. Microsoft ce ke jagoranta tare da Gwamnatin Tarayya.","Learn at your own pace: basic digital skills, AI, data and cybersecurity. Led by Microsoft with the Federal Government."),
+  r:[AGE(["16","18"],"16 zuwa 35","16 to 35"),{k:"int",v:["ai","code","biz"]},{k:"lvl",n:1}],
+  p:[L("Adireshin imel","An email address"),L("Waya ko kwamfuta da intanet","A phone or computer with internet")]},
+ {id:"kivtsd",by:"KIVTSD, Kaduna State",ty:"gov",url:"https://portal.kivtsd.edu.ng/",to:"2026-12-02",next:L("ƙarshen 2027, gajerun kwasa-kwasai na iya zuwa da wuri","late 2027, short courses may open sooner"),
+  t:L("Cibiyar koyon sana'o'i ta Jihar Kaduna","Kaduna State vocational training institute"),d:L("Horo kyauta na wata 3 ko wata 9 zuwa 12 a gyaran kwamfuta, ɗinki, girki, hasken rana da sauransu, a Rigachikun, Soba ko Samaru Kataf.","Free training for 3 months, or 9 to 12 months, in computer repairs, fashion, catering, solar and more, at Rigachikun, Soba or Samaru Kataf."),
+  r:[{k:"loc"},AGE(["13","16","18"],"15 zuwa sama","15 or older"),{k:"lvl",n:1}],
+  p:[L("Lambar NIN da takardar haihuwa","Your NIN and birth certificate"),L("Hirar shiga","An entry interview")]},
+ {id:"fsf",by:"Female Scholars Foundation",ty:"ngo",url:"https://femalescholars.org/",uni:1,to:"2026-12-31",next:L("Oktoba 2027","October 2027"),
+  t:L("Female Scholars Foundation: cikakken tallafi don 'yan mata","Female Scholars Foundation: full scholarship for girls"),d:L("Kuɗin makaranta, littattafai da na rayuwa har a gama jami'a, don 'yan matan da suka gama makarantar sakandare ta gwamnati.","Tuition, books and living costs through university, for girls who finished at a public secondary school."),
+  r:[AGE(["13","16","18"],"20 ko ƙasa da haka","20 or younger"),X("Maki 240 ko fiye a JAMB","240 or more in JAMB"),X("Distinction 5 (A1 zuwa B3) a WAEC ko NECO","5 distinctions (A1 to B3) in WAEC or NECO"),ADM,{k:"lvl",n:3}]},
+ {id:"nlng",by:"Nigeria LNG",ty:"com",url:"https://nlngscholarships.smapply.io/prog/ugss/",uni:1,to:"2026-12-31",next:L("Nuwamba 2027","November 2027"),
+  t:L("Tallafin karatu na NLNG","NLNG Undergraduate Scholarship"),d:L("Don ɗaliban shekarar farko a jami'ar tarayya ko ta jiha.","For first-year students at a federal or state university."),
+  r:[AGE(["16","18"],"16 zuwa 25","16 to 25"),X("Maki 200 ko fiye a JAMB","200 or more in JAMB"),X("Credit 5 da Turanci da Lissafi, a zama ɗaya","5 credits with English and Maths, in one sitting"),ADM,{k:"lvl",n:3}]},
+ {id:"total",by:"NNPC / TotalEnergies",ty:"com",url:"https://csr-ngscholarship.totalenergies.com/scholarships/nmss",uni:1,to:"2026-12-16",next:L("Nuwamba 2027","November 2027"),
+  t:L("Tallafin cancanta na NNPC da TotalEnergies","NNPC / TotalEnergies National Merit Scholarship"),d:L("Tallafi na kowace shekara har a gama digiri, don ɗaliban 100 ko 200 level.","A yearly grant until you graduate, for 100 and 200 level students."),
+  r:[X("Maki 200 ko fiye a JAMB","200 or more in JAMB"),X("Gurbin karatu a jami'ar da NUC ta amince da ita","Admission to an NUC-approved university"),{k:"lvl",n:3}]},
+ {id:"hun",by:"Stipendium Hungaricum, Hungary",ty:"gov",url:"https://abuja.mfa.gov.hu/en/articles/stipendium-hungaricum-scholarship-20272028-applications-open-until-15-january-2027",uni:1,to:"2026-12-28",next:L("ƙarshen 2027","late 2027"),
+  t:L("Stipendium Hungaricum: digiri a Hungary","Stipendium Hungaricum: a degree in Hungary"),d:L("Karatu kyauta, ɗan alawus na wata, da taimakon masauki. Ke za ki biya kuɗin tafiya. Babu kuɗin nema.","Free tuition, a small monthly allowance and help with housing. You pay your own travel. There is no application fee."),
+  r:[AGE(["18"],"18 zuwa 22","18 to 22"),X("Distinction 7 (A da B) a WAEC","7 distinctions (As and Bs) in WAEC"),X("Fasfo ko katin shaida na ƙasa","A passport or national ID"),{k:"lvl",n:3}]},
+ {id:"nelf",by:"NELFUND",ty:"gov",url:"https://nelf.gov.ng/",uni:1,loan:1,to:"2027-01-31",next:L("Satumba 2027","September 2027"),
+  t:L("Rancen ɗalibai na NELFUND (bashi ne, ba tallafi ba)","NELFUND student loan (a loan, not a scholarship)"),d:L("Gwamnati tana biyan kuɗin makaranta kai tsaye, da ₦20,000 a wata idan kina so. Za a mayar da kuɗin bayan NYSC idan kin samu aiki.","Government pays your school charges directly, plus ₦20,000 a month if you want it. You pay it back after NYSC, once you have a job."),
+  r:[AGE(["18"],"18 zuwa sama","18 or older"),X("Gurbin karatu a jami'a, poly ko kwaleji ta gwamnati","Admission to a public university, polytechnic or college"),X("Lambobin JAMB, NIN da BVN","Your JAMB, NIN and BVN numbers")]},
+ {id:"o7",by:"G-O-B",ty:"gob",after:1,t:L("Zama Babbar 'Yar'uwa","Become a Big Sister"),d:L("Ki jagoranci da'irar G-O-B a unguwarku, tare da horo da ɗan alawus.","Lead a G-O-B circle in your area, with training and a small stipend."),r:[{k:"age",n:18},{k:"lvl",n:1},{k:"lvl",n:2}]}
 ];
-const W={loc:2,age:2,stage:2,lvl:3,int:1,py:3};
+/* "now" = she can act on it now; "next" = for later (she is not yet in university, or the round has closed) */
+const isOpen=o=>!o.after&&(o.always||today()<=o.to);
+const isNow=(o,pf)=>isOpen(o)&&!(o.uni&&pf.stage!=="fin");
+const HMON=["Janairu","Fabrairu","Maris","Afrilu","Mayu","Yuni","Yuli","Agusta","Satumba","Oktoba","Nuwamba","Disamba"];
+const dshow=(d,l)=>{const x=new Date(d+"T00:00");return l==="ha"?x.getDate()+" ga "+HMON[x.getMonth()]+" "+x.getFullYear():x.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
+function oppWhen(o,pf){
+ if(o.after)return t("wAfter");
+ if(o.always)return t("wAlways");
+ const nx=fill2(t("wNext"),tx(o.next));
+ if(!isOpen(o))return t("wClosed")+" "+nx;
+ if(!isNow(o,pf))return t("wUni")+" "+nx;
+ const n=dayDiff(today(),o.to);return fill2(t("wOpen"),dshow(o.to,S.lang))+" "+(n>1?fill2(t("wLeft"),n):n?t("wOne"):t("wLast"));
+}
+const fill2=(s,v)=>s.replace("{d}",()=>v);
+const W={loc:2,age:2,ages:2,stage:2,lvl:3,int:1,x:2};
 const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 function checkReq(q,pf,who){
  if(q.k==="loc")return [pf.place==="kd",t("rLoc"),t("gLoc")];
@@ -516,10 +569,11 @@ function checkReq(q,pf,who){
  if(q.k==="stage")return [q.v.includes(pf.stage),t("rSt"),fill(t("gSt"),{l:q.v.map(t).join(", ")})];
  if(q.k==="lvl"){const lv=LEVELS[q.n-1],nm=tx(lv.name);return [!!(lv.lessons.length&&lv.lessons.every(x=>who.done?.[x.id])),fill(t("rLv"),{n:q.n,l:nm}),fill(t("gLv"),{n:q.n,l:nm}),"lvl"]}
  if(q.k==="int")return [q.v.includes(pf.int),fill(t("rInt"),{l:t(pf.int)}),fill(t("gInt"),{l:q.v.map(t).join(", ")})];
- if(q.k==="py")return [false,"",t("gPy"),"py"];
+ if(q.k==="ages")return [q.ok.includes(pf.age),fill(t("rAges"),{l:tx(q.t)}),fill(t("gAges"),{l:tx(q.t)})];
+ if(q.k==="x")return [false,"",tx(q.t)];
 }
-function scoreOpp(o,pf,who=P()){let got=0,tot=0;const ok=[],gap=[];for(const q of o.r){const [m,a,b,fix]=checkReq(q,pf,who);tot+=W[q.k];if(m){got+=W[q.k];ok.push(a)}else gap.push([b,fix,q.n])}return {o,pct:Math.round(got/tot*100),ok,gap}}
-const matchesFor=(pf,who=P())=>OPPS.map(o=>scoreOpp(o,pf,who)).sort((a,b)=>b.pct-a.pct);
+function scoreOpp(o,pf,who=P()){let got=0,tot=0;const ok=[],gap=[];for(const q of o.r){const [m,a,b,fix]=checkReq(q,pf,who);tot+=W[q.k];if(m){got+=W[q.k];ok.push(a)}else gap.push([b,fix,q.n,q.k==="ages"||q.k==="age"||q.k==="loc"||q.k==="stage"])}return {o,pct:Math.round(got/tot*100),ok,gap}}
+const matchesFor=(pf,who=P())=>OPPS.map(o=>scoreOpp(o,pf,who)).sort((a,b)=>isNow(b.o,pf)-isNow(a.o,pf)||b.pct-a.pct);
 let editProf=false;
 function renderMatch(){
  const pf=P().prof;
@@ -528,11 +582,16 @@ function renderMatch(){
  if(!pf||editProf){
   html+=`<form class="panel fl" id="profF"><b>${esc(t("age"))}</b>${seg("age",["13","16","18"],pf?.age)}<b>${esc(t("stage"))}</b>${seg("stage",["jss","ss","out","fin"],pf?.stage)}<b>${esc(t("int"))}</b>${seg("int",["ai","code","design","biz"],pf?.int)}<b>${esc(t("place"))}</b>${seg("place",["kd","oth"],pf?.place||"kd")}<p class="note" style="margin:0">${esc(t("privM"))}</p><button class="pri">${esc(t("find"))}</button></form>`;
  }else{
-  html+=`<div class="banner">ℹ️ ${esc(t("sampleOpp"))} ${esc(t("honest"))}</div>`;
-  html+=matchesFor(pf).map((m,i)=>{const c=m.pct>=80?"#1c9a6c":m.pct>=50?"var(--sun)":"var(--coral)";
-   return `<div class="opp ${i===0?"best":""}"><div class="oh"><div class="ring" style="--p:${m.pct};--c:${c}"><b>${m.pct}%</b></div><div>${i===0?`<small style="color:var(--teal);font-weight:800">★ ${esc(t("top"))}</small>`:""}<h3>${esc(tx(m.o.t))}</h3><small>${esc(tx(m.o.d))}</small></div></div>
+  html+=`<div class="banner">✅ ${esc(fill2(t("realOpp"),dshow(CHECKED,S.lang)))} <b>${esc(t("noPay"))}</b></div>`;
+  let sec=null;
+  html+=matchesFor(pf).map((m,i)=>{const o=m.o,now=isNow(o,pf),hd=sec===now?"":`<h3 class="osec">${esc(t(now?"secNow":"secNext"))}</h3>`;sec=now;
+   const best=i===0&&now&&!m.gap.some(g=>g[3]);const c=m.pct>=80?"#1c9a6c":m.pct>=50?"var(--sun)":"var(--coral)";
+   return hd+`<div class="opp ${best?"best":""}"><div class="oh">${now?`<div class="ring" style="--p:${m.pct};--c:${c}"><b>${m.pct}%</b></div>`:""}<div>${best?`<small style="color:var(--teal);font-weight:800">★ ${esc(t("top"))}</small>`:""}<h3>${esc(tx(m.o.t))}</h3><small>${esc(o.by)} · ${esc(t("ty_"+o.ty))}</small></div></div>
+   <p class="owhen ${now?"on":""}">${now?"🟢":"🗓️"} ${esc(oppWhen(o,pf))}</p><p class="odesc">${esc(tx(o.d))}</p>
    ${m.ok.length?`<p class="olbl">${esc(t("fits"))}</p>${m.ok.map(x=>`<div class="rq"><span style="color:#1c9a6c;font-weight:800">✓</span><span>${esc(x)}</span></div>`).join("")}`:""}
-   ${m.gap.length?`<p class="olbl">${esc(t("needs"))}</p>${m.gap.map(([x,fix,n])=>`<div class="rq"><span class="flag">✕</span><span class="gap">${esc(x)}</span>${fix==="lvl"?`<button class="sec" data-a="gapLvl" data-n="${n}">📘 ${esc(t("close"))}</button>`:fix==="py"?`<button class="sec" data-a="gapPy" data-o="${m.o.id}">💬 ${esc(t("plan"))}</button>`:""}</div>`).join("")}`:`<p class="banner" style="margin:10px 0 0">🎉 ${esc(t("ready"))}</p>`}
+   ${m.gap.length?`<p class="olbl">${esc(t("needs"))}</p>${m.gap.map(([x,fix,n])=>`<div class="rq"><span class="flag">✕</span><span class="gap">${esc(x)}</span>${fix==="lvl"?`<button class="sec" data-a="gapLvl" data-n="${n}">📘 ${esc(t("close"))}</button>`:""}</div>`).join("")}`:`<p class="banner" style="margin:10px 0 0">🎉 ${esc(t("ready"))}</p>`}
+   ${o.p?`<p class="olbl">${esc(t("prep"))}</p>${o.p.map(x=>`<div class="rq"><span>•</span><span>${esc(tx(x))}</span></div>`).join("")}`:""}
+   ${o.url?`<a class="olink" href="${esc(o.url)}" target="_blank" rel="noopener">🌐 ${esc(t("site"))}<small>${esc(new URL(o.url).hostname.replace(/^www\./,""))}</small></a>`:""}
    <div class="row"><button class="sec" data-a="askOpp" data-o="${m.o.id}" style="flex:1">💬 ${esc(t("askOpp"))}</button></div></div>`}).join("");
   html+=`<div class="row"><button class="sec" data-a="editProf" style="flex:1">${esc(t("edit"))}</button></div>`;
  }
@@ -812,7 +871,7 @@ Rules:
 - Her message may come from voice dictation, so expect missing punctuation or misheard words; guess the meaning kindly. Your reply may be read aloud, so write it to be heard: short sentences, no symbols or lists with special characters. If she shares them, gently tell her not to share personal details online.
 - If she mentions abuse, danger, being forced into something, self-harm, or a health emergency: respond with kindness, say it is not her fault and she is not alone, and urge her to talk now to her Big Sister, a trusted adult, or call 112 (Nigeria emergency). Do not give detailed advice on these.
 - Do not give medical, legal or religious rulings; suggest asking a qualified person (health worker, teacher, Malam).
-- G-O-B has a Scholarships tab (in Hausa: Tallafin karatu) that matches girls to scholarships and trainings and shows what they still need. Never invent specific scholarships, organisations, deadlines or amounts. When she asks how to prepare for an opportunity, give a short, realistic step-by-step plan using the G-O-B levels (Level 1 Digital basics, Level 2 Everyday AI, Level 3 My career path: career quiz, AI in every job, JAMB subject combinations, scholarships, email, CV, applications, interviews, earning with digital skills, dream project) and her Big Sister, and tell her to confirm details with her Big Sister.
+- G-O-B has a Scholarships tab (in Hausa: Tallafin karatu) that matches girls to scholarships and trainings and shows what they still need. The tab holds real, checked listings: ${OPPS.map(o=>o.t.en+" ("+(o.loan?"loan":T.en["ty_"+o.ty])+")").join("; ")}. Do not state their deadlines, amounts or web addresses yourself: tell her to open the Scholarships tab, which shows the closing date and official website. Never invent any other scholarship, organisation, deadline or amount. When she asks how to prepare for an opportunity, give a short, realistic step-by-step plan using the G-O-B levels (Level 1 Digital basics, Level 2 Everyday AI, Level 3 My career path: career quiz, AI in every job, JAMB subject combinations, scholarships, email, CV, applications, interviews, earning with digital skills, dream project) and her Big Sister, and tell her to confirm details with her Big Sister.
 - For JAMB subject combinations and admission requirements, give common examples only and always tell her to confirm in the official JAMB brochure, the university's website and with her teacher. For CVs and personal statements, coach her to write in her own words and never invent achievements.
 - Stay on G-O-B topics: phones and internet, online safety, AI, school subjects and study, careers and how AI helps in each job, JAMB and admission, scholarships and opportunities, CVs, applications, interviews, and digital or small-business skills. If she asks about something else (celebrities, gossip, romance, politics, games), kindly say you are her G-O-B study buddy and suggest a related learning question instead.
 - Help her see that whatever she loves, she can start learning it now, before JAMB, and that her dream of more education does not end after secondary school or marriage.
@@ -899,7 +958,7 @@ document.querySelector("main").addEventListener("click",e=>{
  if(a==="goMatch"){S.role="girl";save();location.hash="match";renderAll();route();scrollTo(0,0);return}
  if(a==="editProf"){editProf=true;renderMatch();return}
  if(a==="gapLvl"){const n=+b.dataset.n,lv=LEVELS[n-1];if(!lv.lessons.length){toast(t("l3soon"));return}const x=nextLesson();if(x)openLesson(x.id);else toast(t("l3soon"));return}
- if(a==="askOpp"||a==="gapPy"){const o=OPPS.find(x=>x.id===b.dataset.o),m=scoreOpp(o,P().prof);ctx="";location.hash="ask";
+ if(a==="askOpp"){const o=OPPS.find(x=>x.id===b.dataset.o),m=scoreOpp(o,P().prof);ctx="";location.hash="ask";
   const gaps=m.gap.map(g=>g[0]).join("; ");
   ask(S.lang==="ha"?`Ina so in shiga "${tx(o.t)}" (${tx(o.d)}). Abin da ya rage min: ${gaps||"babu"}. Ki ba ni tsari mai sauƙi, mataki-mataki, don in shirya.`:`I want to join "${tx(o.t)}" (${tx(o.d)}). What I still need: ${gaps||"nothing"}. Give me a simple step-by-step plan to get ready.`);return}
  if(a==="closeG"){openG="";renderGirls()}

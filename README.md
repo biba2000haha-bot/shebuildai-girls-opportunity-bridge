@@ -35,7 +35,7 @@ The first pilot is planned for 20 SS3 girls at GGSS Maimuna Gwarzo, Kaduna, star
 | Ask Kaira | An AI study buddy that stays on learning topics |
 | Big Sister pages | Add girls, take attendance, see who needs a check-in |
 
-The opportunities in the prototype are samples. Real, checked ones will be added before the pilot.
+The scholarships and trainings are real: nine government, NGO and company programmes, each checked against its official website or announcement on 27 December 2026. Closing dates change, so they need a fresh check before the pilot starts.
 
 ## Run it on your computer
 
